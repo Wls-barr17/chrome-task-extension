@@ -52,6 +52,23 @@ p.on('pageerror', (e) => errors.push(e.message));
 await p.goto(`${ext}/welcome.html`);
 await p.waitForTimeout(1500);
 await p.goto(`${ext}/newtab.html`);
+await p.locator('.empty-sheet').waitFor();
+// Arranca vacía: se añade una columna con un enlace para recorrer todas las pantallas.
+await p.evaluate(async () => {
+  const g = await chrome.storage.local.get('tessera:data');
+  const d = g['tessera:data'];
+  d.sheets[0].columns = [
+    {
+      id: 'c1',
+      title: 'C',
+      width: 'normal',
+      collapsed: false,
+      cells: [{ id: 'a', title: 'GitHub', url: 'https://github.com/', icon: { kind: 'favicon' } }],
+    },
+  ];
+  await chrome.storage.local.set({ 'tessera:data': d, 'tessera:writer': 'x' });
+});
+await p.reload();
 await p.locator('.column').first().waitFor();
 // Abrir ajustes, todas las pestañas, el selector de emoji y la búsqueda para cargar todo el código perezoso.
 await p.locator('.topbar-actions .btn').nth(2).click();

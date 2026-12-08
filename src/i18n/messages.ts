@@ -49,10 +49,6 @@ export const messages = m({
     es: 'Modo edición: arrastra celdas, columnas y hojas. Clic en un enlace para editarlo. Pulsa E o Esc para salir.',
     en: 'Edit mode: drag cells, columns and sheets. Click a link to edit it. Press E or Esc to exit.',
   },
-  welcomeBanner: {
-    es: 'Este es un tablero de ejemplo. Trae tus favoritos para empezar con los tuyos.',
-    en: 'This is a sample board. Bring in your bookmarks to start with your own.',
-  },
   importMyBookmarks: { es: 'Importar mis favoritos', en: 'Import my bookmarks' },
 
   // Hojas
@@ -242,11 +238,8 @@ export const messages = m({
   },
   warnMigrated: { es: 'Tus datos se actualizaron desde la versión $1', en: 'Your data was upgraded from version $1' },
 
-  // Datos de ejemplo
+  // Primera vez
   seedSheetName: { es: 'Inicio', en: 'Home' },
-  seedColDev: { es: 'Desarrollo', en: 'Dev' },
-  seedColDesign: { es: 'Diseño', en: 'Design' },
-  seedColNews: { es: 'Noticias', en: 'News' },
 
   // Página de inicio (welcome.html)
   welcomeTitle: { es: 'Bienvenida a Tessera', en: 'Welcome to Tessera' },

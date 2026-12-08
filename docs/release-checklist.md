@@ -4,7 +4,7 @@
 
 Hacerla en un perfil limpio de Chrome (`chrome://extensions` → Modo desarrollador → Cargar descomprimida → `dist/`).
 
-1. **Instalar limpio:** se abre la bienvenida; la nueva pestaña muestra la hoja de ejemplo con 3 columnas.
+1. **Instalar limpio:** se abre la bienvenida; la nueva pestaña muestra una hoja vacía con "Importar favoritos" y "Crear columna", sin enlaces de ejemplo.
 2. **Importar:** importar 2 carpetas (una con subcarpetas) en modo aplanar y en modo separadas. Sin duplicados.
 3. **Editar:** crear columna, pegar una URL, editar la celda (emoji, letra, fondo), borrar y deshacer con Ctrl+Z.
 4. **Arrastrar:** modo edición (E), mover una celda a otra columna, reordenar columnas y hojas.

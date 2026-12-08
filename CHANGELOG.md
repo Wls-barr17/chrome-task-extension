@@ -18,6 +18,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### Cambiado
 
+- La primera vez el tablero arranca vacío: ya no trae enlaces de ejemplo (GitHub, Figma, BBC…). Se ofrece importar favoritos o crear una columna.
 - Los íconos de sitio que Chrome no conoce muestran la letra en vez del globo gris.
 
 ## [1.0.0] - 2026-12-07

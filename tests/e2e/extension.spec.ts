@@ -8,10 +8,13 @@ test('al instalar abre la página de bienvenida', async ({ context, extensionId 
   await expect(welcome.locator('h1')).toBeVisible();
 });
 
-test('primera vez: hoja de ejemplo con 3 columnas y aviso para importar', async ({ board }) => {
-  await expect(board.locator('.column')).toHaveCount(3);
-  await expect(board.locator('.banner')).toBeVisible();
-  await expect(board.locator('.cell')).toHaveCount(9);
+test('primera vez: tablero vacío, sin enlaces de ejemplo, con opción de importar', async ({ context, extensionId }) => {
+  const page = await context.newPage();
+  await page.goto(`chrome-extension://${extensionId}/newtab.html`);
+  await expect(page.locator('.empty-sheet')).toBeVisible();
+  await expect(page.locator('.column')).toHaveCount(0);
+  await expect(page.locator('.cell')).toHaveCount(0);
+  await expect(page.locator('.empty-sheet .btn-primary')).toBeVisible();
 });
 
 test('crear columna, agregar enlace, editarlo y deshacer un borrado', async ({ board }) => {
@@ -97,13 +100,13 @@ test('importar carpetas de favoritos como columnas', async ({ board }) => {
     const sub = await chrome.bookmarks.create({ parentId: folder.id, title: 'Sub' });
     await chrome.bookmarks.create({ parentId: sub.id, title: 'Preact', url: 'https://preactjs.com/' });
   });
-  await board.locator('.banner .btn-primary').click();
+  await board.evaluate(() => (location.search = '?import=1'));
   const modal = board.getByRole('dialog', { name: 'Importar favoritos' });
   await modal.locator('.tree-label', { hasText: 'Herramientas' }).locator('input').check();
   await modal.getByRole('button', { name: 'Importar', exact: true }).click();
   const col = board.locator('.column', { hasText: 'Herramientas' });
   await expect(col).toBeVisible();
-  // GitHub ya estaba en la hoja de ejemplo: no se repite.
+  // GitHub ya estaba en el tablero: no se repite.
   await expect(col.locator('.cell-title')).toHaveText(['Vite', 'Preact']);
   await expect(board.locator('.toast')).toContainText('1 repetidos');
 });

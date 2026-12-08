@@ -3,7 +3,7 @@
  * Regla de oro: un error al cargar nunca borra lo que había guardado.
  */
 import { parseAppData } from './validate';
-import { seedData } from './defaults';
+import { initialData } from './defaults';
 import { SCHEMA_VERSION, type AppData } from './types';
 
 import { CHANGED_FOLDERS_KEY, DATA_KEY, META_KEY, WRITER_KEY } from './keys';
@@ -33,7 +33,7 @@ export async function loadData(): Promise<LoadResult> {
   const got = await area().get(DATA_KEY);
   const raw = got[DATA_KEY];
   if (raw === undefined) {
-    const data = seedData();
+    const data = initialData();
     await area().set({ [DATA_KEY]: data, [WRITER_KEY]: writerId });
     return { data, firstRun: true };
   }
@@ -42,7 +42,7 @@ export async function loadData(): Promise<LoadResult> {
     // Se guarda una copia intacta de lo dañado antes de seguir con datos nuevos.
     const backupKey = `tessera:corrupt-${Date.now()}`;
     await area().set({ [backupKey]: raw });
-    const data = seedData();
+    const data = initialData();
     await area().set({ [DATA_KEY]: data, [WRITER_KEY]: writerId });
     return { data, firstRun: false, warning: { kind: 'corrupt', backupKey, error: parsed.error } };
   }

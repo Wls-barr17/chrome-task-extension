@@ -3,7 +3,7 @@ import type { FunctionComponent } from 'preact';
 import * as A from '../actions';
 import { t } from '../i18n';
 import { CHANGED_FOLDERS_KEY, getChangedFolders } from '../storage';
-import { data, editMode, firstRun, loadWarning, settings, sheet, undo, update } from '../store';
+import { data, editMode, loadWarning, settings, sheet, undo, update } from '../store';
 import {
   changedFolders,
   contextMenu,
@@ -168,18 +168,6 @@ export function App() {
           </button>
         </div>
       </header>
-
-      {firstRun.value && (
-        <div class="banner" role="note">
-          <span>👋 {t('welcomeBanner')}</span>
-          <button class="btn btn-primary btn-small" onClick={() => ((importOpen.value = true), (firstRun.value = false))}>
-            ⭐ {t('importMyBookmarks')}
-          </button>
-          <button class="icon-btn" aria-label={t('close')} onClick={() => (firstRun.value = false)}>
-            ✕
-          </button>
-        </div>
-      )}
 
       {edit && (
         <div class="edit-hint" role="status">

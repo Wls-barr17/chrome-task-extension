@@ -13,11 +13,12 @@ import { appData, sheetWith } from './helpers';
 import { store } from './setup';
 
 describe('loadData', () => {
-  it('la primera vez crea una hoja de ejemplo con 3 columnas', async () => {
+  it('la primera vez crea una hoja vacía, sin enlaces de ejemplo', async () => {
     const r = await loadData();
     expect(r.firstRun).toBe(true);
     expect(r.data.sheets).toHaveLength(1);
-    expect(r.data.sheets[0].columns).toHaveLength(3);
+    expect(r.data.sheets).toHaveLength(1);
+    expect(r.data.sheets[0].columns).toHaveLength(0); // sin enlaces de ejemplo
     expect(store[DATA_KEY]).toEqual(r.data);
   });
 

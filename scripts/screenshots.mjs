@@ -26,7 +26,10 @@ if (!sw) sw = await ctx.waitForEvent('serviceworker');
 const id = sw.url().split('/')[2];
 const page = await ctx.newPage();
 await page.goto(`chrome-extension://${id}/newtab.html`);
-await page.locator('.column').first().waitFor();
+await page.locator('.empty-sheet').waitFor();
+await page.waitForTimeout(400);
+await page.screenshot({ path: join(out, '0-first-run.png') });
+console.log('✓ 0-first-run');
 
 // Tablero de demostración con datos realistas.
 const es = lang === 'es';
@@ -211,6 +214,12 @@ await shot('11-import', async () => {
   await page.locator('.import-tree input[type=checkbox]').nth(3).check();
 });
 
+await setTheme('light', plain);
+await shot('edit-mode', async () => {
+  await page.keyboard.press('e');
+  await page.locator('.cell-link').first().click({ button: 'right' });
+});
+
 await ctx.close();
 
 // ---------- extra: bienvenida, modo edición e imagen promocional ----------
@@ -231,13 +240,6 @@ await p2.waitForTimeout(1500);
 await p2.screenshot({ path: join(out, 'welcome.png'), fullPage: true });
 await p2.screenshot({ path: join(out, 'welcome-hero.png') });
 console.log('✓ welcome');
-await p2.goto(`chrome-extension://${id2}/newtab.html`);
-await p2.locator('.column').first().waitFor();
-await p2.keyboard.press('e');
-await p2.locator('.cell-link').first().click({ button: 'right' });
-await p2.waitForTimeout(300);
-await p2.screenshot({ path: join(out, 'edit-mode.png') });
-console.log('✓ edit-mode');
 
 const icon = (await import('node:fs')).readFileSync(join(root, 'store-assets', 'icon-128.png')).toString('base64');
 const promo = await ctx2.newPage();
