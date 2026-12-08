@@ -1,0 +1,58 @@
+/* Cada tema es un bloque de variables. Agregar un tema = agregar un bloque. */
+:root,
+:root[data-theme='light'] {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f0f0ed;
+  --text: #2b2b2e;
+  --text-muted: #63636b;
+  --accent: #3b6fe0;
+  --accent-text: #ffffff;
+  --border: #e4e4e0;
+  --hover: rgba(43, 43, 46, 0.06);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.18);
+  --danger: #c4314b;
+  --focus: #3b6fe0;
+  --overlay: rgba(20, 20, 24, 0.35);
+}
+
+:root[data-theme='dark'] {
+  --bg: #1c1d21;
+  --surface: #26282e;
+  --surface-2: #2f3138;
+  --text: #e8e8ea;
+  --text-muted: #a3a4ad;
+  --accent: #8b7cf6;
+  --accent-text: #15151a;
+  --border: #34363d;
+  --hover: rgba(255, 255, 255, 0.07);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.55);
+  --danger: #ff7a90;
+  --focus: #a99cff;
+  --overlay: rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme='pastel'] {
+  --bg: #fbf6ee;
+  --surface: #fffdf9;
+  --surface-2: #f5ede0;
+  --text: #3a3530;
+  --text-muted: #6e655b;
+  --accent: #e08a6b;
+  --accent-text: #2a1a12;
+  --border: #eadfcf;
+  --hover: rgba(58, 53, 48, 0.07);
+  --shadow: 0 1px 2px rgba(80, 60, 30, 0.08), 0 2px 8px rgba(80, 60, 30, 0.06);
+  --shadow-lg: 0 10px 40px rgba(80, 60, 30, 0.2);
+  --danger: #b5344a;
+  --focus: #c4643f;
+  --overlay: rgba(58, 53, 48, 0.3);
+}
+
+/* Pastel: cada columna toma su color de acento al 15 %. */
+:root[data-theme='pastel'] .column.has-accent {
+  background: color-mix(in srgb, var(--col-accent) 15%, var(--surface));
+  border-color: color-mix(in srgb, var(--col-accent) 30%, var(--border));
+}

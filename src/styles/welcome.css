@@ -1,0 +1,79 @@
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.welcome {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  text-align: center;
+}
+.welcome h1 {
+  margin: 18px 0 6px;
+  font-size: 2em;
+}
+.lead {
+  color: var(--text-muted);
+  margin: 0 0 32px;
+}
+.welcome-card {
+  text-align: left;
+  margin: 0 0 16px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.welcome-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.1em;
+}
+.welcome-card p {
+  margin: 0 0 8px;
+}
+.welcome-card ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.welcome-card li {
+  margin: 4px 0;
+}
+.welcome-card.warn {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+}
+.welcome-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95em;
+}
+.btn:hover {
+  background: var(--hover);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

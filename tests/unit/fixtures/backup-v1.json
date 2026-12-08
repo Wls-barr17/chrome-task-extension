@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "settings": {
+    "theme": "dark",
+    "font": "poppins",
+    "fontSize": 16,
+    "density": "compact",
+    "cellShape": "pill",
+    "showDomain": true,
+    "showIcons": true,
+    "showTitles": true,
+    "openInNewTab": false,
+    "activeSheetId": "s2"
+  },
+  "sheets": [
+    {
+      "id": "s1",
+      "name": "Trabajo",
+      "emoji": "💼",
+      "columns": [
+        {
+          "id": "c1",
+          "title": "Dev",
+          "emoji": "💻",
+          "color": "#3B6FE0",
+          "width": "normal",
+          "collapsed": false,
+          "sourceFolderId": "12",
+          "sourceFlatten": true,
+          "cells": [
+            { "id": "a", "title": "GitHub", "url": "https://github.com/", "icon": { "kind": "favicon" }, "bookmarkId": "120" },
+            { "id": "b", "title": "MDN", "url": "https://developer.mozilla.org/", "icon": { "kind": "emoji", "value": "📘" } },
+            {
+              "id": "c",
+              "title": "Local",
+              "url": "http://localhost:3000/",
+              "icon": { "kind": "letter", "color": "#2E9E6B" },
+              "bg": "#E8F6EC"
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "s2", "name": "Ocio", "columns": [] }
+  ]
+}

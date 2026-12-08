@@ -1,0 +1,10 @@
+dist
+release
+public/emoji
+public/_locales
+node_modules
+package-lock.json
+playwright-report
+test-results
+coverage
+store-assets

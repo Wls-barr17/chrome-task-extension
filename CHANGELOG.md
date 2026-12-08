@@ -1,0 +1,23 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [SemVer](https://semver.org/lang/es/).
+
+## [1.0.0] - 2026-12-07
+
+Primera versión.
+
+### Añadido
+
+- Nueva pestaña con tablero de enlaces en columnas.
+- Hasta 5 hojas con nombre y emoji: crear, renombrar, duplicar, reordenar y borrar. Alt+1 a Alt+5.
+- Columnas con emoji, color de acento, ancho (estrecha, normal, ancha), colapsar, ordenar A-Z, abrir todas, mover a otra hoja.
+- Celdas con favicon de Chrome, emoji o letra sobre color; color de fondo; edición con clic derecho o lápiz.
+- Pegar una URL sobre una columna crea la celda.
+- Importar carpetas de favoritos como columnas (aplanar o columnas separadas), sin duplicados, con resincronización y aviso cuando la carpeta cambia.
+- Temas Claro, Oscuro, Pastel y "Seguir el sistema"; 5 fuentes empaquetadas; tamaño de letra; densidad; forma de celda.
+- Buscador Ctrl+K en todas las hojas.
+- Deshacer con Ctrl+Z.
+- Exportar e importar respaldo JSON con validación.
+- Español e inglés.
+- Página de bienvenida al instalar.
+- Navegación con teclado y lectores de pantalla.

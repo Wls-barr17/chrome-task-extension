@@ -1,0 +1,12 @@
+node_modules
+dist
+release
+coverage
+playwright-report
+test-results
+# Generados por scripts/prepare.mjs
+public/fonts
+public/emoji
+public/_locales
+.DS_Store
+*.log
