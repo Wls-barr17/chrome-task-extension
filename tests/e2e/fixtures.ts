@@ -9,7 +9,7 @@ const dist = join(import.meta.dirname, '../../dist');
 export const test = base.extend<{ context: BrowserContext; extensionId: string; board: Page }>({
   // eslint-disable-next-line no-empty-pattern
   context: async ({}, use) => {
-    const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'migrid-e2e-')), {
+    const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'tessera-e2e-')), {
       channel: 'chromium',
       headless: !process.env.HEADED,
       locale: 'es-ES',

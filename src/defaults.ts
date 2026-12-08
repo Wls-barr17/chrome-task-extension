@@ -1,6 +1,8 @@
 import { newId } from './ids';
 import { makeCell, makeColumn } from './actions';
-import { SCHEMA_VERSION, type AppData, type Settings } from './types';
+import { SCHEMA_VERSION, type AppData, type CustomTheme, type Settings } from './types';
+
+export const DEFAULT_CUSTOM_THEME: CustomTheme = { base: 'dark', bg: '#0b0f0c', surface: '#141c17', text: '#e6f5ea', accent: '#2ee88a' };
 import { t } from './i18n';
 
 export function defaultSettings(activeSheetId: string): Settings {
@@ -15,6 +17,16 @@ export function defaultSettings(activeSheetId: string): Settings {
     showTitles: true,
     openInNewTab: false,
     activeSheetId,
+    customTheme: { ...DEFAULT_CUSTOM_THEME },
+    background: 'none',
+    bgPalette: 'green',
+    bgSpeed: 1,
+    bgAnimate: true,
+    bgDim: 20,
+    bgBlur: 0,
+    tabIcon: { kind: 'default' },
+    tabTitle: '',
+    showClock: false,
   };
 }
 

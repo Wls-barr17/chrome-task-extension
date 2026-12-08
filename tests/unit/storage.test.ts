@@ -36,7 +36,7 @@ describe('loadData', () => {
     const r = await loadData();
     expect(r.warning?.kind).toBe('corrupt');
     const key = r.warning && 'backupKey' in r.warning ? r.warning.backupKey : '';
-    expect(key).toMatch(/^migrid:corrupt-/);
+    expect(key).toMatch(/^tessera:corrupt-/);
     expect(store[key]).toEqual(broken);
   });
 });
@@ -84,5 +84,5 @@ describe('varias pestañas', () => {
 });
 
 it('nombre del archivo de respaldo', () => {
-  expect(backupFileName(new Date(2026, 0, 5))).toBe('migrid-backup-2026-01-05.json');
+  expect(backupFileName(new Date(2026, 0, 5))).toBe('tessera-backup-2026-01-05.json');
 });

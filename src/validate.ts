@@ -3,6 +3,8 @@
  * Nunca lanza: devuelve ok=false con un motivo.
  */
 import {
+  BACKGROUNDS,
+  BG_PALETTES,
   DENSITIES,
   FONTS,
   MAX_FONT_SIZE,
@@ -13,6 +15,8 @@ import {
   THEMES,
   WIDTHS,
   type AppData,
+  type CustomTheme,
+  type TabIcon,
   type Cell,
   type Column,
   type IconSpec,
@@ -20,6 +24,7 @@ import {
   type Sheet,
 } from './types';
 import { defaultSettings } from './defaults';
+import { isCssColor, isImageDataUrl, isSafeUrl } from './url';
 
 export type Migration = (data: Record<string, unknown>) => Record<string, unknown>;
 
@@ -53,7 +58,7 @@ const optStr = (v: unknown) => (isStr(v) && v ? v : undefined);
 function parseIcon(v: unknown): IconSpec {
   if (isObj(v)) {
     if (v.kind === 'emoji' && isStr(v.value) && v.value) return { kind: 'emoji', value: v.value };
-    if (v.kind === 'letter' && isStr(v.color)) return { kind: 'letter', color: v.color };
+    if (v.kind === 'letter' && isStr(v.color)) return { kind: 'letter', color: isCssColor(v.color) ? v.color : '' };
   }
   return { kind: 'favicon' };
 }
@@ -66,7 +71,7 @@ function parseCell(v: unknown, path: string): Cell {
     title: isStr(v.title) ? v.title : v.url,
     url: v.url,
     icon: parseIcon(v.icon),
-    bg: optStr(v.bg),
+    bg: isStr(v.bg) && isCssColor(v.bg) ? v.bg : undefined,
     bookmarkId: optStr(v.bookmarkId),
   };
 }
@@ -78,12 +83,13 @@ function parseColumn(v: unknown, path: string): Column {
     id: isStr(v.id) && v.id ? v.id : crypto.randomUUID(),
     title: isStr(v.title) ? v.title : '',
     emoji: optStr(v.emoji),
-    color: optStr(v.color),
+    color: isStr(v.color) && isCssColor(v.color) ? v.color : undefined,
     width: WIDTHS.includes(v.width as never) ? (v.width as Column['width']) : 'normal',
     collapsed: v.collapsed === true,
     sourceFolderId: optStr(v.sourceFolderId),
     sourceFlatten: typeof v.sourceFlatten === 'boolean' ? v.sourceFlatten : undefined,
-    cells: v.cells.map((c, i) => parseCell(c, `${path}.cells[${i}]`)),
+    // Enlaces con protocolos peligrosos (javascript:, data:…) se descartan en silencio.
+    cells: v.cells.map((c, i) => parseCell(c, `${path}.cells[${i}]`)).filter((c) => isSafeUrl(c.url)),
   };
 }
 
@@ -100,6 +106,31 @@ function parseSheet(v: unknown, path: string): Sheet {
 
 function pick<T>(v: unknown, allowed: readonly T[], fallback: T): T {
   return allowed.includes(v as T) ? (v as T) : fallback;
+}
+
+const HEX = /^#[0-9a-f]{6}$/i;
+const clamp = (v: unknown, min: number, max: number, fb: number) =>
+  typeof v === 'number' && isFinite(v) ? Math.min(max, Math.max(min, v)) : fb;
+
+export function parseCustomTheme(v: unknown, fb: CustomTheme): CustomTheme {
+  if (!isObj(v)) return { ...fb };
+  const c = (x: unknown, d: string) => (isStr(x) && HEX.test(x) ? x.toLowerCase() : d);
+  return {
+    base: v.base === 'light' ? 'light' : v.base === 'dark' ? 'dark' : fb.base,
+    bg: c(v.bg, fb.bg),
+    surface: c(v.surface, fb.surface),
+    text: c(v.text, fb.text),
+    accent: c(v.accent, fb.accent),
+  };
+}
+
+function parseTabIcon(v: unknown): TabIcon {
+  if (isObj(v)) {
+    if (v.kind === 'emoji' && isStr(v.value) && v.value) return { kind: 'emoji', value: v.value };
+    if (v.kind === 'image' && isStr(v.dataUrl) && v.dataUrl.length < 200_000 && isImageDataUrl(v.dataUrl))
+      return { kind: 'image', dataUrl: v.dataUrl };
+  }
+  return { kind: 'default' };
 }
 
 function parseSettings(v: unknown, sheets: Sheet[]): Settings {
@@ -119,6 +150,16 @@ function parseSettings(v: unknown, sheets: Sheet[]): Settings {
     showTitles: bool(v.showTitles, d.showTitles),
     openInNewTab: bool(v.openInNewTab, d.openInNewTab),
     activeSheetId: active,
+    customTheme: parseCustomTheme(v.customTheme, d.customTheme),
+    background: pick(v.background, BACKGROUNDS, d.background),
+    bgPalette: pick(v.bgPalette, BG_PALETTES, d.bgPalette),
+    bgSpeed: clamp(v.bgSpeed, 0.25, 2, d.bgSpeed),
+    bgAnimate: bool(v.bgAnimate, d.bgAnimate),
+    bgDim: Math.round(clamp(v.bgDim, 0, 80, d.bgDim)),
+    bgBlur: Math.round(clamp(v.bgBlur, 0, 20, d.bgBlur)),
+    tabIcon: parseTabIcon(v.tabIcon),
+    tabTitle: isStr(v.tabTitle) ? v.tabTitle.slice(0, 60) : '',
+    showClock: bool(v.showClock, d.showClock),
   };
 }
 

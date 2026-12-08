@@ -13,4 +13,8 @@ export default defineManifest({
   permissions: ['bookmarks', 'storage', 'favicon'],
   icons: { 16: 'icons/16.png', 32: 'icons/32.png', 48: 'icons/48.png', 128: 'icons/128.png' },
   minimum_chrome_version: '104',
+  // Más estricta que la de MV3 por defecto: sin plugins, sin <base>, sin formularios externos y sin incrustarse en otras páginas.
+  content_security_policy: {
+    extension_pages: "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  },
 });

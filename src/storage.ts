@@ -40,14 +40,14 @@ export async function loadData(): Promise<LoadResult> {
   const parsed = parseAppData(raw);
   if (!parsed.ok) {
     // Se guarda una copia intacta de lo dañado antes de seguir con datos nuevos.
-    const backupKey = `migrid:corrupt-${Date.now()}`;
+    const backupKey = `tessera:corrupt-${Date.now()}`;
     await area().set({ [backupKey]: raw });
     const data = seedData();
     await area().set({ [DATA_KEY]: data, [WRITER_KEY]: writerId });
     return { data, firstRun: false, warning: { kind: 'corrupt', backupKey, error: parsed.error } };
   }
   if (parsed.migratedFrom !== undefined) {
-    const backupKey = `migrid:pre-migration-v${parsed.migratedFrom}-${Date.now()}`;
+    const backupKey = `tessera:pre-migration-v${parsed.migratedFrom}-${Date.now()}`;
     await area().set({ [backupKey]: raw });
     await area().set({ [DATA_KEY]: parsed.data, [WRITER_KEY]: writerId });
     return {
@@ -122,7 +122,7 @@ export async function clearChangedFolder(folderId: string) {
 
 export function backupFileName(date = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0');
-  return `migrid-backup-${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}.json`;
+  return `tessera-backup-${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}.json`;
 }
 
 export function exportJson(data: AppData): string {

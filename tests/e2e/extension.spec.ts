@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
 
@@ -117,8 +118,9 @@ test('buscador Ctrl+K encuentra enlaces de todas las hojas', async ({ board }) =
 
 test('exportar y restaurar respaldo JSON', async ({ board }) => {
   await board.getByRole('button', { name: /Ajustes/ }).click();
+  await board.getByRole('tab', { name: 'Datos' }).click();
   const [download] = await Promise.all([board.waitForEvent('download'), board.getByRole('button', { name: /Exportar respaldo/ }).click()]);
-  expect(download.suggestedFilename()).toMatch(/^migrid-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(download.suggestedFilename()).toMatch(/^tessera-backup-\d{4}-\d{2}-\d{2}\.json$/);
   const json = JSON.parse(readFileSync((await download.path())!, 'utf8'));
   expect(json.schemaVersion).toBe(1);
   expect(json.sheets[0].columns).toHaveLength(3);
@@ -164,18 +166,80 @@ test('pegar una URL sobre una columna crea la celda', async ({ board }) => {
 });
 
 test('datos dañados: se respaldan y se avisa, sin borrar la copia', async ({ board }) => {
-  await board.evaluate(() => chrome.storage.local.set({ 'migrid:data': { schemaVersion: 1, sheets: 'roto' } }));
+  await board.evaluate(() => chrome.storage.local.set({ 'tessera:data': { schemaVersion: 1, sheets: 'roto' } }));
   await board.reload();
   await expect(board.locator('.toast-error')).toBeVisible();
   const keys = await board.evaluate(async () => Object.keys(await chrome.storage.local.get(null)));
-  expect(keys.some((k) => k.startsWith('migrid:corrupt-'))).toBe(true);
+  expect(keys.some((k) => k.startsWith('tessera:corrupt-'))).toBe(true);
 });
 
 test('la nueva pestaña pinta rápido', async ({ board }) => {
   await board.reload();
   await board.locator('.column').first().waitFor();
-  const ms = await board.evaluate(() => performance.getEntriesByName('migrid:rendered')[0]?.startTime ?? -1);
+  const ms = await board.evaluate(() => performance.getEntriesByName('tessera:rendered')[0]?.startTime ?? -1);
   console.log(`tablero dibujado en ${ms.toFixed(0)} ms`);
   expect(ms).toBeGreaterThan(0);
   expect(ms).toBeLessThan(400); // la meta es 150 ms en un equipo normal; aquí hay margen para CI
+});
+
+const stored = (page: import('@playwright/test').Page) =>
+  page.evaluate(
+    async () => ((await chrome.storage.local.get('tessera:data'))['tessera:data'] as { settings: Record<string, unknown> }).settings,
+  );
+
+test('fondo 3D: escena y paleta se aplican y persisten', async ({ board }) => {
+  await board.getByRole('button', { name: /Ajustes/ }).click();
+  await board.getByRole('tab', { name: 'Fondo' }).click();
+  await board.locator('.bg-opt', { hasText: 'Planeta' }).click();
+  await board.locator('.palette-opt[title="Azul"]').click();
+  await expect(board.locator('.bg-layer canvas')).toBeVisible();
+  await expect(board.locator('html')).toHaveAttribute('data-bg', 'globe');
+  await expect.poll(async () => (await stored(board)).bgPalette).toBe('blue');
+  await board.waitForTimeout(500);
+  await board.reload();
+  await expect(board.locator('.bg-layer canvas')).toBeVisible();
+  await expect(board.locator('.app')).toHaveClass(/has-bg/);
+});
+
+test('wallpaper propio: subir una imagen y rechazar un archivo falso', async ({ board }) => {
+  await board.getByRole('button', { name: /Ajustes/ }).click();
+  await board.getByRole('tab', { name: 'Fondo' }).click();
+  await board
+    .locator('#panel-body input[type=file]')
+    .first()
+    .setInputFiles(join(import.meta.dirname, '../../dist/icons/128.png'));
+  await expect(board.locator('.bg-image')).toBeVisible();
+  await expect.poll(async () => (await stored(board)).background).toBe('image');
+  const saved = await board.evaluate(async () => (await chrome.storage.local.get('tessera:wallpaper'))['tessera:wallpaper']);
+  expect(saved).toMatch(/^data:image\//);
+  // Un archivo que no es imagen se rechaza.
+  await board
+    .locator('#panel-body input[type=file]')
+    .first()
+    .setInputFiles({ name: 'x.png', mimeType: 'text/html', buffer: Buffer.from('<script>alert(1)</script>') });
+  await expect(board.locator('.bg-image')).toBeVisible();
+});
+
+test('tema propio: preset y color de acento', async ({ board }) => {
+  await board.getByRole('button', { name: /Ajustes/ }).click();
+  await board.locator('.theme-card', { hasText: 'Propio' }).click();
+  await board.getByRole('button', { name: 'Océano' }).click();
+  await board.waitForTimeout(500);
+  await expect(board.locator('html')).toHaveAttribute('data-theme', 'custom');
+  const accent = await board.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+  expect(accent).not.toBe('');
+  await board.reload();
+  await expect(board.locator('html')).toHaveAttribute('data-theme', 'custom');
+});
+
+test('pestaña: título propio y emoji como ícono', async ({ board }) => {
+  await board.getByRole('button', { name: /Ajustes/ }).click();
+  await board.getByRole('tab', { name: 'Pestaña' }).click();
+  await board.getByLabel('Título').fill('Mi tablero');
+  await expect(board).toHaveTitle('Mi tablero');
+  await board.waitForTimeout(500);
+  await board.reload();
+  await expect(board).toHaveTitle('Mi tablero');
+  const icon = await board.locator('link[rel~="icon"]').getAttribute('href');
+  expect(icon).toBeTruthy();
 });

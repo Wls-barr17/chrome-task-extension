@@ -6,12 +6,12 @@ Textos listos para copiar en el Developer Dashboard. Las imágenes están en `st
 
 | Campo                                | Valor                                                                                                           |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| Nombre (máx. 75)                     | MiGrid: tablero de enlaces en la nueva pestaña                                                                  |
+| Nombre (máx. 75)                     | Tessera: tablero de enlaces en la nueva pestaña                                                                 |
 | Descripción corta (máx. 132)         | Tus favoritos en columnas, en la nueva pestaña. Hasta 5 hojas, temas, emojis. Gratis, sin cuenta y sin rastreo. |
 | Categoría                            | Productividad › Herramientas                                                                                    |
 | Idioma principal                     | Español (también inglés vía `_locales`)                                                                         |
 | Ícono                                | `store-assets/icon-128.png`                                                                                     |
-| Capturas (1280×800)                  | `store-assets/es/1-light.png`, `2-dark.png`, `3-pastel.png`, `4-import.png`, `5-settings.png`                   |
+| Capturas (1280×800)                  | `store-assets/es/1-light.png`, `3-bg-synthwave.png`, `4-bg-globe.png`, `7-custom-theme.png`, `8-wallpaper.png`  |
 | Imagen promocional pequeña (440×280) | `store-assets/es/promo-440x280.png`                                                                             |
 | Distribución                         | Gratis, pública, todos los países. Para la beta: "No listada".                                                  |
 
@@ -34,8 +34,11 @@ LO QUE PUEDES HACER
 • Deshacer con Ctrl+Z.
 
 A TU ESTILO
-• Temas Claro, Oscuro y Pastel, o que siga al sistema.
-• 5 fuentes: Inter, Roboto, Poppins, JetBrains Mono y Merriweather.
+• Fondos animados en 3D (horizonte, hiperespacio, planeta, ondas, cubos, red y aurora) en verde, azul, rojo, amarillo, morado o arcoíris.
+• Sube tu propia imagen de fondo.
+• Temas Claro, Oscuro y Pastel, o crea el tuyo con 4 colores.
+• 8 fuentes: Inter, Roboto, Poppins, JetBrains Mono, Merriweather, Space Grotesk, Nunito y Orbitron.
+• Cambia el ícono y el título de la pestaña. Reloj opcional.
 • Densidad compacta, cómoda o espaciosa; celdas rectangulares, píldora o tarjeta.
 
 PRIVACIDAD
@@ -65,8 +68,11 @@ WHAT YOU CAN DO
 • Undo with Ctrl+Z.
 
 YOUR STYLE
-• Light, Dark and Pastel themes, or follow the system.
-• 5 fonts: Inter, Roboto, Poppins, JetBrains Mono and Merriweather.
+• Animated 3D backgrounds (horizon, hyperspace, planet, waves, cubes, network and aurora) in green, blue, red, yellow, purple or rainbow.
+• Upload your own wallpaper.
+• Light, Dark and Pastel themes, or build your own from 4 colors.
+• 8 fonts: Inter, Roboto, Poppins, JetBrains Mono, Merriweather, Space Grotesk, Nunito and Orbitron.
+• Change the tab icon and title. Optional clock.
 • Compact, comfy or spacious density; rectangle, pill or card cells.
 
 PRIVACY
@@ -103,4 +109,4 @@ Open source on GitHub.
 
 ## Microsoft Edge Add-ons
 
-El mismo zip (`release/migrid-<versión>.zip`) se sube en el Partner Center de Edge, donde registrarse es gratis. Se reutilizan los mismos textos, capturas y justificaciones.
+El mismo zip (`release/tessera-<versión>.zip`) se sube en el Partner Center de Edge, donde registrarse es gratis. Se reutilizan los mismos textos, capturas y justificaciones.

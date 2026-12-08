@@ -1,8 +1,8 @@
 ---
-title: MiGrid
+title: Tessera
 ---
 
-# MiGrid
+# Tessera
 
 Tus favoritos en columnas, en la nueva pestaña de Chrome. Gratis, de código abierto y sin cuenta.
 
