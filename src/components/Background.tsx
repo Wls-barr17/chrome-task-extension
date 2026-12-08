@@ -42,10 +42,12 @@ export function Background() {
       runner.current.update(opts);
       return;
     }
-    import('../backgrounds/scenes').then(({ runScene }) => {
-      if (cancelled || !canvas.current) return;
-      runner.current = runScene(canvas.current, opts);
-    });
+    import('../backgrounds/scenes')
+      .then(({ runScene }) => {
+        if (cancelled || !canvas.current) return;
+        runner.current = runScene(canvas.current, opts);
+      })
+      .catch(() => {});
     return () => {
       cancelled = true;
     };

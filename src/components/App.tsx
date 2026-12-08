@@ -96,7 +96,11 @@ function LazySettings() {
   const [Panel, setPanel] = useState<FunctionComponent | null>(null);
   const open = settingsOpen.value;
   useEffect(() => {
-    if (open && !Panel) void import('./SettingsPanel').then((m) => setPanel(() => m.SettingsPanel));
+    if (open && !Panel)
+      import('./SettingsPanel')
+        .then((m) => setPanel(() => m.SettingsPanel))
+        // Si la extensión se actualizó con esta pestaña abierta, los archivos viejos ya no existen: recargar.
+        .catch(() => location.reload());
   }, [open]);
   return Panel ? <Panel /> : null;
 }

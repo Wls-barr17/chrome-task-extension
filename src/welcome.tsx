@@ -7,83 +7,11 @@ import { init, flushSave, update } from './store';
 import { PALETTES } from './backgrounds/palettes';
 import { BG_PALETTES, SCENES, type BgPalette, type SceneName } from './types';
 import type { Runner } from './backgrounds/scenes';
+import { Demo } from './welcome/Demo';
 
 document.documentElement.lang = lang;
 document.title = t('welcomeTitle');
 const es = lang === 'es';
-
-/* Tablero de muestra que se arma tesela a tesela. */
-const DEMO: { title: string; color: string; links: [string, string][] }[] = [
-  {
-    title: 'Dev',
-    color: '#21e07a',
-    links: [
-      ['GitHub', '#24292f'],
-      ['MDN', '#1b5ad6'],
-      ['Vite', '#8b5cf6'],
-      ['Can I use', '#c35b1b'],
-    ],
-  },
-  {
-    title: es ? 'Diseño' : 'Design',
-    color: '#ffc61a',
-    links: [
-      ['Figma', '#a259ff'],
-      ['Dribbble', '#ea4c89'],
-      ['Coolors', '#0066ff'],
-    ],
-  },
-  {
-    title: es ? 'Noticias' : 'News',
-    color: '#ff3b5c',
-    links: [
-      ['BBC', '#bb1919'],
-      ['Hacker News', '#ff6600'],
-      ['The Verge', '#5200ff'],
-      ['El País', '#0a3a6b'],
-    ],
-  },
-  {
-    title: es ? 'Equipo' : 'Team',
-    color: '#3d9bff',
-    links: [
-      ['Calendar', '#1a73e8'],
-      ['Slack', '#4a154b'],
-      ['Notion', '#111111'],
-    ],
-  },
-];
-
-function Board() {
-  let i = 0;
-  return (
-    <div class="stage" aria-hidden="true">
-      <div class="board">
-        <div class="board-bar">
-          <span class="tab on">{es ? 'Trabajo' : 'Work'}</span>
-          <span class="tab">{es ? 'Estudio' : 'Study'}</span>
-          <span class="tab">{es ? 'Ocio' : 'Fun'}</span>
-          <span class="search">Ctrl K</span>
-        </div>
-        <div class="board-cols">
-          {DEMO.map((col) => (
-            <div class="bcol" style={{ '--c': col.color }} key={col.title}>
-              <div class="bcol-head" style={{ '--i': i++ }}>
-                {col.title}
-              </div>
-              {col.links.map(([name, c]) => (
-                <div class="tile" style={{ '--i': i++ }} key={name}>
-                  <b style={{ background: c }}>{name[0]}</b>
-                  {name}
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function StepDrawing({ n }: { n: 1 | 2 | 3 }) {
   if (n === 1)
@@ -225,7 +153,7 @@ function Welcome() {
             </div>
             <p class="installed">{t('lpInstalled')}</p>
           </div>
-          <Board />
+          <Demo />
         </div>
       </header>
 

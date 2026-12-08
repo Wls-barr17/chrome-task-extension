@@ -206,7 +206,15 @@ function CustomThemeEditor({ s }: { s: Settings }) {
           : t('ctContrastBad', Math.min(textRatio, bgRatio).toFixed(1))}
       </p>
       <div class="row-btns">
-        <button class="btn btn-small" onClick={() => navigator.clipboard.writeText(themeToCode(c)).then(() => showToast(t('ctCopied')))}>
+        <button
+          class="btn btn-small"
+          onClick={() =>
+            navigator.clipboard
+              .writeText(themeToCode(c))
+              .then(() => showToast(t('ctCopied')))
+              .catch(() => prompt(t('ctCopy'), themeToCode(c)))
+          }
+        >
           {t('ctCopy')}
         </button>
       </div>
@@ -306,11 +314,15 @@ function SceneThumb({ scene, palette }: { scene: SceneName; palette: Settings['b
   useEffect(() => {
     let stop: (() => void) | undefined;
     let cancelled = false;
-    import('../backgrounds/scenes').then(({ runScene }) => {
-      if (cancelled || !ref.current) return;
-      const r = runScene(ref.current, { scene, palette, speed: 1, animate: false, maxDpr: 1 });
-      stop = () => r.stop();
-    });
+    import('../backgrounds/scenes')
+      .then(({ runScene }) => {
+        if (cancelled || !ref.current) return;
+        const r = runScene(ref.current, { scene, palette, speed: 1, animate: false, maxDpr: 1 });
+        stop = () => r.stop();
+      })
+      .catch(() => {
+        // Sin miniatura si el módulo no carga (p. ej. tras actualizar la extensión con la pestaña abierta).
+      });
     return () => {
       cancelled = true;
       stop?.();
@@ -475,7 +487,7 @@ function TabTab({ s }: { s: Settings }) {
           <button
             class={'btn btn-small' + (s.tabIcon.kind === 'emoji' ? ' on' : '')}
             onClick={async (e) => {
-              const v = await pickEmoji(e.currentTarget, false);
+              const v = await pickEmoji(e.currentTarget, false).catch(() => null);
               if (v) set('tabIcon', { kind: 'emoji', value: v });
             }}
           >
