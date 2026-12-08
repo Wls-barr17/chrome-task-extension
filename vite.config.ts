@@ -9,7 +9,7 @@ export default defineConfig({
     target: 'chrome104',
     sourcemap: false,
     rollupOptions: {
-      input: { welcome: 'welcome.html' },
+      input: { welcome: 'welcome.html', pitch: 'pitch.html' },
     },
   },
   server: { port: 5173, strictPort: true, hmr: { port: 5173 } },

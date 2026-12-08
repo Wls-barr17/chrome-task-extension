@@ -18,9 +18,12 @@
 </p>
 
 <p align="center">
-  <img src="store-assets/en/demo.gif" width="680" alt="Animated tour of Tessera: a pointer imports bookmark folders, drags a link to another column, searches with Ctrl+K, switches to a custom dark theme, picks an animated 3D background and renames the browser tab">
+  <img src="store-assets/en/pitch.gif" width="800" alt="48-second pitch of Tessera. Intro card: Your new tab, as a board of links. Then six captioned steps while a pointer uses the real interface: Import bookmark folders as columns, Drag a link to another column, Search with Ctrl+K, Theme with a custom dark theme, 3D background with an animated planet, and Tab with a new icon and title. Closing card: Free. Private. No account.">
 </p>
-<p align="center"><sub>The same tour plays on Tessera's welcome page right after you install it.</sub></p>
+<p align="center">
+  <a href="store-assets/en/pitch.mp4"><b>▶ Watch the HD video (MP4, 1280×720)</b></a> ·
+  <a href="store-assets/es/pitch.mp4">Ver en español</a>
+</p>
 
 ## What is Tessera?
 
@@ -32,13 +35,13 @@ A _tessera_ is one of the small tiles that make up a mosaic. In Tessera each lin
 
 - **See everything at once.** 50 to 200 links at a glance, grouped the way you think, instead of buried in bookmark folders.
 - **Start from what you already have.** Pick bookmark folders and each one becomes a column. Duplicates are skipped.
-- **Make it yours.** Seven animated 3D backgrounds, your own wallpaper, a custom color theme, 8 fonts, and your own tab icon and title.
+- **Make it yours.** Nine animated backgrounds, your own wallpaper, a custom color theme, 8 fonts, and your own tab icon and title.
 - **Private by design.** No account, no servers, no analytics, no ads. Your board lives in your browser and never leaves your computer.
 - **Free and open source** under the MIT license.
 
 ### The tour, step by step
 
-The animation above shows the six things you'll do most:
+The video above shows the six things you'll do most. The same tour also plays on Tessera's welcome page right after you install it.
 
 | #   | Step              | What happens                                                                                                                 |
 | --- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -149,17 +152,17 @@ Press <kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>/</kbd> and type. Tessera searches ti
 
 Click **Settings** (⚙) in the top right. The panel has five tabs:
 
-| Tab            | What you can change                                                                                                                                                                          |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Look**       | Theme (Light, Dark, Pastel, follow the system, or Custom), font, text size, density, link shape, and what to show: icons, titles, addresses, the clock.                                      |
-| **Background** | None, one of seven animated 3D scenes, or your own image. For scenes: color palette, animation on/off and speed. For images: blur. For both: how much to dim it so your links stay readable. |
-| **Tab**        | The icon and title of the new tab in Chrome's tab strip.                                                                                                                                     |
-| **Data**       | Import bookmarks, export a backup, restore a backup.                                                                                                                                         |
-| **More**       | Keyboard shortcuts, version, source code and privacy policy.                                                                                                                                 |
+| Tab            | What you can change                                                                                                                                                                      |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Look**       | Theme (Light, Dark, Pastel, follow the system, or Custom), font, text size, density, link shape, and what to show: icons, titles, addresses, the clock.                                  |
+| **Background** | None, one of nine animated scenes, or your own image. For scenes: color palette, animation on/off and speed. For images: blur. For both: how much to dim it so your links stay readable. |
+| **Tab**        | The icon and title of the new tab in Chrome's tab strip.                                                                                                                                 |
+| **Data**       | Import bookmarks, export a backup, restore a backup.                                                                                                                                     |
+| **More**       | Keyboard shortcuts, version, source code and privacy policy.                                                                                                                             |
 
 **Custom theme.** Choose a light or dark base and four colors: background, columns, text and accent. Tessera works out the rest (borders, hover, focus) and tells you if the text contrast is too low to read comfortably. Start from one of six presets (Terminal, Ocean, Crimson, Honey, Paper, Mint). **Copy theme code** gives you a short text you can share; paste someone else's code to use their theme.
 
-**Backgrounds.** The seven scenes are Horizon (a retro grid with a striped sun), Hyperspace (a starfield), Planet (a dotted globe with rings), Waves (a wireframe sea), Cubes (floating wireframe cubes), Network (connected points) and Aurora (soft moving light). Each comes in green, blue, red, yellow, purple or rainbow. They're drawn by your computer in real time, pause when the tab isn't visible, and stay still if your system asks for reduced motion.
+**Backgrounds.** The nine scenes are Horizon (a retro grid with a striped sun), Hyperspace (a starfield), Planet (a dotted globe with rings), Waves (a wireframe sea), Cubes (floating wireframe cubes), Network (connected points), Aurora (soft moving light), Rain (a city street at night in the rain, with someone crossing under an umbrella in your palette color) and Sirens (the city lit by the red and blue strobes of a patrol car). Each comes in green, blue, red, yellow, purple or rainbow. They're drawn by your computer in real time, pause when the tab isn't visible, and stay still if your system asks for reduced motion.
 
 **Your own wallpaper.** Choose **My image** and pick a PNG, JPG, WebP, AVIF or GIF. Large photos are resized to 2560 px on your computer before saving. The image is never uploaded anywhere.
 
@@ -183,7 +186,7 @@ If you have Tessera open in several tabs, a change in one shows up in the others
 
 **Look**
 
-- **Seven animated 3D backgrounds**: Horizon, Hyperspace, Planet, Waves, Cubes, Network and Aurora. Each comes in **green, blue, red, yellow, purple or rainbow**, with speed, dim and blur controls. They pause when the tab is hidden and respect your system's "reduce motion" setting.
+- **Nine animated backgrounds**: Horizon, Hyperspace, Planet, Waves, Cubes, Network, Aurora, Rain and Sirens. Each comes in **green, blue, red, yellow, purple or rainbow**, with speed, dim and blur controls. They pause when the tab is hidden and respect your system's "reduce motion" setting.
 - **Your own wallpaper**: upload a PNG, JPG, WebP, AVIF or GIF. It is resized on your device and never uploaded anywhere.
 - **Custom theme**: pick four colors (background, columns, text, accent) on a light or dark base, or start from one of six presets. Tessera checks text contrast for you, and you can share a theme as a short code.
 - Built-in **Light, Dark and Pastel** themes, or follow the system.
@@ -199,18 +202,20 @@ If you have Tessera open in several tabs, a change in one shows up in the others
 
 ## Screenshots
 
-|                                                                                           |                                                                                                    |
-| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| ![Light theme with six columns of links](store-assets/en/1-light.png)                     | ![Dark theme](store-assets/en/2-dark.png)                                                          |
-| **Light theme.** Columns of links, sheets at the top.                                     | **Dark theme.**                                                                                    |
-| ![Planet background in blue with the clock](store-assets/en/4-bg-globe.png)               | ![Cubes background in red](store-assets/en/5-bg-cubes.png)                                         |
-| **Planet** background, blue palette, clock on.                                            | **Cubes** background, red palette, card links.                                                     |
-| ![Aurora background in yellow](store-assets/en/6-bg-aurora.png)                           | ![User-uploaded wallpaper behind the board](store-assets/en/8-wallpaper.png)                       |
-| **Aurora** background, yellow palette.                                                    | **Your own wallpaper**, with frosted-glass columns.                                                |
-| ![Custom theme editor with presets and color pickers](store-assets/en/7-custom-theme.png) | ![Background picker with live previews of every scene](store-assets/en/9-settings-backgrounds.png) |
-| **Custom theme** editor with a contrast check.                                            | **Background picker** with live previews.                                                          |
-| ![Tab settings with emoji icon and custom title](store-assets/en/10-settings-tab.png)     | ![Import bookmark folders dialog](store-assets/en/11-import.png)                                   |
-| **Tab icon and title.**                                                                   | **Import bookmark folders** as columns.                                                            |
+|                                                                                                                          |                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| ![Light theme with six columns of links](store-assets/en/1-light.png)                                                    | ![Dark theme](store-assets/en/2-dark.png)                                                          |
+| **Light theme.** Columns of links, sheets at the top.                                                                    | **Dark theme.**                                                                                    |
+| ![Planet background in blue with the clock](store-assets/en/4-bg-globe.png)                                              | ![Cubes background in red](store-assets/en/5-bg-cubes.png)                                         |
+| **Planet** background, blue palette, clock on.                                                                           | **Cubes** background, red palette, card links.                                                     |
+| ![Aurora background in yellow](store-assets/en/6-bg-aurora.png)                                                          | ![User-uploaded wallpaper behind the board](store-assets/en/8-wallpaper.png)                       |
+| **Aurora** background, yellow palette.                                                                                   | **Your own wallpaper**, with frosted-glass columns.                                                |
+| ![Rain background: a city street at night with someone crossing under a yellow umbrella](store-assets/en/12-bg-rain.png) | ![Sirens background: the city lit by red and blue patrol lights](store-assets/en/13-bg-sirens.png) |
+| **Rain** background, yellow palette.                                                                                     | **Sirens** background.                                                                             |
+| ![Custom theme editor with presets and color pickers](store-assets/en/7-custom-theme.png)                                | ![Background picker with live previews of every scene](store-assets/en/9-settings-backgrounds.png) |
+| **Custom theme** editor with a contrast check.                                                                           | **Background picker** with live previews.                                                          |
+| ![Tab settings with emoji icon and custom title](store-assets/en/10-settings-tab.png)                                    | ![Import bookmark folders dialog](store-assets/en/11-import.png)                                   |
+| **Tab icon and title.**                                                                                                  | **Import bookmark folders** as columns.                                                            |
 
 The welcome page you see right after installing:
 
@@ -263,7 +268,7 @@ npm run typecheck  # TypeScript, no emit
 npm run format     # Prettier
 npm run zip        # Builds and writes release/tessera-<version>.zip
 npm run screenshots -- en   # Builds and regenerates store-assets/en/*.png
-npm run demo-gif -- en      # Builds and records the animated tour to store-assets/en/demo.gif
+npm run pitch -- en         # Builds and records the pitch video to store-assets/en/pitch.gif and pitch.mp4 (MP4 needs ffmpeg)
 npm run security            # Builds and runs the dynamic security checks
 ```
 

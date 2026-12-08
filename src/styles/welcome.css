@@ -1092,3 +1092,6 @@ a {
     transition: none;
   }
 }
+.demo-nav[hidden] {
+  display: none;
+}

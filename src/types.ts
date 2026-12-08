@@ -51,7 +51,7 @@ export interface CustomTheme {
   accent: string;
 }
 
-export type SceneName = 'synthwave' | 'warp' | 'globe' | 'waves' | 'cubes' | 'plexus' | 'aurora';
+export type SceneName = 'synthwave' | 'warp' | 'globe' | 'waves' | 'cubes' | 'plexus' | 'aurora' | 'rain' | 'sirens';
 export type BackgroundKind = 'none' | SceneName | 'image';
 export type BgPalette = 'green' | 'blue' | 'red' | 'yellow' | 'purple' | 'rainbow';
 
@@ -96,7 +96,7 @@ export interface AppData {
 
 export const THEMES: ThemeSetting[] = ['light', 'dark', 'pastel', 'system', 'custom'];
 export const FONTS: FontName[] = ['inter', 'roboto', 'poppins', 'jetbrains', 'merriweather', 'spacegrotesk', 'nunito', 'orbitron'];
-export const SCENES: SceneName[] = ['synthwave', 'warp', 'globe', 'waves', 'cubes', 'plexus', 'aurora'];
+export const SCENES: SceneName[] = ['synthwave', 'warp', 'globe', 'waves', 'cubes', 'plexus', 'aurora', 'rain', 'sirens'];
 export const BACKGROUNDS: BackgroundKind[] = ['none', ...SCENES, 'image'];
 export const BG_PALETTES: BgPalette[] = ['green', 'blue', 'red', 'yellow', 'purple', 'rainbow'];
 export const DENSITIES: Density[] = ['compact', 'comfy', 'spacious'];

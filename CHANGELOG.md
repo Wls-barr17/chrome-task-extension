@@ -7,7 +7,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 ### Añadido
 
 - Nombre nuevo: **Tessera** (antes MiGrid).
-- Fondos animados en 3D: Horizonte, Hiperespacio, Planeta, Ondas, Cubos, Red y Aurora, en seis gamas (verde, azul, rojo, amarillo, morado y arcoíris). Velocidad, animación on/off, oscurecer y desenfoque. Se pausan con la pestaña oculta y respetan "reducir movimiento".
+- Fondos animados en 3D: Horizonte, Hiperespacio, Planeta, Ondas, Cubos, Red, Aurora, Lluvia (calle de noche con paraguas) y Sirenas (luces de patrulla), en seis gamas (verde, azul, rojo, amarillo, morado y arcoíris). Velocidad, animación on/off, oscurecer y desenfoque. Se pausan con la pestaña oculta y respetan "reducir movimiento".
 - Fondo propio: sube una imagen PNG, JPG, WebP, AVIF o GIF; se reduce a 2560 px y se guarda solo en tu equipo.
 - Tema propio: 4 colores y base clara u oscura, seis puntos de partida, verificación de contraste y código para compartir el tema.
 - Tres fuentes nuevas: Space Grotesk, Nunito y Orbitron.

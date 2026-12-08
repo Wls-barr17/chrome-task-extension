@@ -154,6 +154,10 @@ await setTheme('dark', { background: 'cubes', bgPalette: 'red', showClock: false
 await shot('5-bg-cubes', null, 1500);
 await setTheme('dark', { background: 'aurora', bgPalette: 'yellow', showClock: true, cellShape: 'rect', font: 'nunito' });
 await shot('6-bg-aurora', null, 1500);
+await setTheme('dark', { background: 'rain', bgPalette: 'yellow', showClock: true, cellShape: 'rect', font: 'inter', bgDim: 10 });
+await shot('12-bg-rain', null, 2500);
+await setTheme('dark', { background: 'sirens', bgPalette: 'blue', showClock: false, bgDim: 10 });
+await shot('13-bg-sirens', null, 1500);
 await setTheme('custom', {
   ...plain,
   font: 'spacegrotesk',

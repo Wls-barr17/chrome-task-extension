@@ -1,0 +1,118 @@
+/* Video pitch: un escenario 16:9 que llena la ventana; todo se mide en vw para escalar igual al grabar. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--cobalt);
+}
+.pitch {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  color: #fff;
+  font-size: 1.4vw;
+}
+.p-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 9vw;
+  animation: p-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.p-card img {
+  width: 6.5vw;
+  height: 6.5vw;
+  margin-bottom: 2.4vw;
+}
+.p-card h1 {
+  font-size: 6vw;
+  max-width: 14ch;
+}
+.p-card p {
+  margin: 1.8vw 0 0;
+  font-size: 2.1vw;
+  color: rgba(255, 255, 255, 0.85);
+}
+.p-outro {
+  background: var(--ink);
+}
+.p-outro code {
+  margin-top: 3vw;
+  font:
+    600 1.5vw 'Inter Variable',
+    sans-serif;
+  color: var(--yellow);
+}
+@keyframes p-in {
+  from {
+    opacity: 0;
+    transform: translateY(3vw);
+  }
+}
+
+.p-demo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 34% 66%;
+  align-items: center;
+  padding: 0 3vw 0 5vw;
+  animation: p-in 0.6s ease-out both;
+}
+.p-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1vw;
+  padding-right: 2.5vw;
+  animation: p-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.p-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7vw;
+  font:
+    700 1.6vw 'Space Grotesk',
+    sans-serif;
+  margin-bottom: 2vw;
+}
+.p-brand img {
+  width: 2vw;
+  height: 2vw;
+}
+.p-num {
+  font-weight: 600;
+  font-size: 1.3vw;
+  color: var(--yellow);
+  letter-spacing: 0.04em;
+}
+.p-caption h2 {
+  font-size: 4.4vw;
+}
+.p-caption p {
+  margin: 0;
+  font-size: 1.9vw;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.88);
+}
+.p-progress {
+  display: flex;
+  gap: 0.5vw;
+  margin-top: 1.6vw;
+}
+.p-progress i {
+  flex: 1;
+  height: 0.45vw;
+  border-radius: 1vw;
+  background: rgba(255, 255, 255, 0.25);
+}
+.p-progress i.done {
+  background: #fff;
+}
+.p-progress i.now {
+  background: var(--yellow);
+}
+.p-stage .demo {
+  padding: 0 1.8vw 1.8vw 0;
+}
