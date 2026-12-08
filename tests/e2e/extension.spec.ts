@@ -151,7 +151,11 @@ test('modo edición: arrastrar una celda a otra columna', async ({ board }) => {
   const to = (await second.locator('.cell').last().boundingBox())!;
   await board.mouse.move(from.x + 20, from.y + from.height / 2);
   await board.mouse.down();
-  await board.mouse.move(to.x + 20, to.y + to.height * 0.8, { steps: 20 });
+  // Como una persona: primero un pequeño tirón para que Sortable empiece el arrastre, luego el viaje y una pausa antes de soltar.
+  await board.mouse.move(from.x + 30, from.y + from.height / 2 + 6, { steps: 4 });
+  await board.waitForTimeout(150);
+  await board.mouse.move(to.x + 20, to.y + to.height * 0.8, { steps: 25 });
+  await board.waitForTimeout(200);
   await board.mouse.up();
   await expect(second.locator('.cell-title', { hasText: title! })).toHaveCount(1);
   await expect(first.locator('.cell')).toHaveCount(2);
