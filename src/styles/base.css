@@ -1706,16 +1706,16 @@ input[type='range'] {
   perspective: 1400px;
 }
 .bg-tilt.on > .bg-image {
-  inset: -6%;
-  width: 112%;
-  height: 112%;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
   transform: translate3d(var(--px, 0), var(--py, 0), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   animation: bg-drift 22s ease-in-out infinite alternate;
 }
 @keyframes bg-drift {
   to {
-    scale: 1.04;
+    scale: 1.02;
   }
 }
 .bg-pixel {
