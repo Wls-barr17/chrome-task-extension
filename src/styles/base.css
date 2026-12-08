@@ -1727,3 +1727,12 @@ input[type='range'] {
     animation: none;
   }
 }
+.thumb-pixel {
+  image-rendering: pixelated;
+}
+.bg-image.bg-personal {
+  image-rendering: pixelated;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

@@ -10,3 +10,6 @@ public/emoji
 public/_locales
 .DS_Store
 *.log
+
+# Fondos personales: solo en este equipo
+personal

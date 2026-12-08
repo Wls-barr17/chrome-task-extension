@@ -276,6 +276,10 @@ For the first E2E run, install the browser with `npx playwright install chromium
 
 The stack is Manifest V3, [Vite](https://vite.dev/) with [CRXJS](https://crxjs.dev/), [Preact](https://preactjs.com/) with Signals, and TypeScript. Backgrounds are drawn with plain Canvas 2D and a small perspective projection, with no 3D library. The new tab's initial JavaScript is under 150 KB; the settings panel, emoji picker and background scenes load only when they are needed.
 
+### Personal backgrounds (local only)
+
+Copy `personal.example/` to `personal/`, drop your images in it and list them in `backgrounds.json` (fields are explained in `personal.example/README.md`). `npm run build` adds them to Settings → Background with pixel art, 3D parallax and an animated layer (rain, sirens or lights). The folder is git-ignored, and the store zip, screenshots and tests always build with `--mode public`, so those images never leave your computer.
+
 ## Project structure
 
 ```

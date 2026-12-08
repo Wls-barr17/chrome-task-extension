@@ -26,6 +26,7 @@ export function defaultSettings(activeSheetId: string): Settings {
     bgPixel: 0,
     bgTilt: false,
     bgSign: '',
+    bgPersonal: '',
     tabIcon: { kind: 'default' },
     tabTitle: '',
     showClock: false,

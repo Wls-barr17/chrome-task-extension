@@ -3,12 +3,17 @@
  * Uso: npm run build && node scripts/screenshots.mjs [es|en]
  */
 import { chromium } from '@playwright/test';
-import { mkdtempSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const root = join(import.meta.dirname, '..');
 const dist = join(root, 'dist');
+// Nunca publicar ni fotografiar los fondos personales (carpeta personal/, solo local).
+if (existsSync(join(dist, 'personal'))) {
+  console.error('dist/ incluye personal/. Compila con: npm run build -- --mode public');
+  process.exit(1);
+}
 const lang = process.argv[2] ?? 'es';
 const out = join(root, 'store-assets', lang);
 mkdirSync(out, { recursive: true });
