@@ -38,9 +38,24 @@ export interface Sheet {
   columns: Column[];
 }
 
-export type ThemeName = 'light' | 'dark' | 'pastel';
+export type ThemeName = 'light' | 'dark' | 'pastel' | 'custom';
 export type ThemeSetting = ThemeName | 'system';
-export type FontName = 'inter' | 'roboto' | 'poppins' | 'jetbrains' | 'merriweather';
+export type FontName = 'inter' | 'roboto' | 'poppins' | 'jetbrains' | 'merriweather' | 'spacegrotesk' | 'nunito' | 'orbitron';
+
+/** Tema creado por el usuario. El resto de colores se derivan de estos. */
+export interface CustomTheme {
+  base: 'light' | 'dark';
+  bg: string;
+  surface: string;
+  text: string;
+  accent: string;
+}
+
+export type SceneName = 'synthwave' | 'warp' | 'globe' | 'waves' | 'cubes' | 'plexus' | 'aurora';
+export type BackgroundKind = 'none' | SceneName | 'image';
+export type BgPalette = 'green' | 'blue' | 'red' | 'yellow' | 'purple' | 'rainbow';
+
+export type TabIcon = { kind: 'default' } | { kind: 'emoji'; value: string } | { kind: 'image'; dataUrl: string };
 export type Density = 'compact' | 'comfy' | 'spacious';
 export type CellShape = 'rect' | 'pill' | 'card';
 
@@ -56,6 +71,20 @@ export interface Settings {
   showTitles: boolean;
   openInNewTab: boolean;
   activeSheetId: string;
+  customTheme: CustomTheme;
+  background: BackgroundKind;
+  bgPalette: BgPalette;
+  /** Velocidad de la animación, de 0.25 a 2. */
+  bgSpeed: number;
+  bgAnimate: boolean;
+  /** Oscurecer el fondo, 0 a 80 (%). */
+  bgDim: number;
+  /** Desenfoque del wallpaper propio, 0 a 20 px. */
+  bgBlur: number;
+  tabIcon: TabIcon;
+  /** Título de la pestaña; vacío = el predeterminado. */
+  tabTitle: string;
+  showClock: boolean;
 }
 
 export interface AppData {
@@ -65,8 +94,11 @@ export interface AppData {
   sheets: Sheet[];
 }
 
-export const THEMES: ThemeSetting[] = ['light', 'dark', 'pastel', 'system'];
-export const FONTS: FontName[] = ['inter', 'roboto', 'poppins', 'jetbrains', 'merriweather'];
+export const THEMES: ThemeSetting[] = ['light', 'dark', 'pastel', 'system', 'custom'];
+export const FONTS: FontName[] = ['inter', 'roboto', 'poppins', 'jetbrains', 'merriweather', 'spacegrotesk', 'nunito', 'orbitron'];
+export const SCENES: SceneName[] = ['synthwave', 'warp', 'globe', 'waves', 'cubes', 'plexus', 'aurora'];
+export const BACKGROUNDS: BackgroundKind[] = ['none', ...SCENES, 'image'];
+export const BG_PALETTES: BgPalette[] = ['green', 'blue', 'red', 'yellow', 'purple', 'rainbow'];
 export const DENSITIES: Density[] = ['compact', 'comfy', 'spacious'];
 export const SHAPES: CellShape[] = ['rect', 'pill', 'card'];
 export const WIDTHS: ColumnWidth[] = ['narrow', 'normal', 'wide'];

@@ -1,4 +1,4 @@
-/** Empaqueta el contenido de dist/ (no la carpeta) en release/migrid-<versión>.zip. */
+/** Empaqueta el contenido de dist/ (no la carpeta) en release/tessera-<versión>.zip. */
 import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { zipSync } from 'fflate';
@@ -20,7 +20,7 @@ const walk = (dir) => {
 walk(dist);
 
 mkdirSync(join(root, 'release'), { recursive: true });
-const out = join(root, 'release', `migrid-${version}.zip`);
+const out = join(root, 'release', `tessera-${version}.zip`);
 writeFileSync(out, zipSync(files, { level: 9 }));
 const kb = (statSync(out).size / 1024).toFixed(0);
 console.log(`${out} (${Object.keys(files).length} archivos, ${kb} KB)`);

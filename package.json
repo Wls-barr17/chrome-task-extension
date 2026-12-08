@@ -1,8 +1,8 @@
 {
-  "name": "migrid",
-  "version": "1.0.0",
+  "name": "tessera",
+  "version": "1.1.0",
   "private": true,
-  "description": "MiGrid: tablero de enlaces en cuadrícula para la nueva pestaña de Chrome. Gratis, local y de código abierto.",
+  "description": "Tessera: a link board for the Chrome new tab page. Free, local and open source.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -20,14 +20,18 @@
     "prepare:assets": "node scripts/prepare.mjs",
     "predev": "node scripts/prepare.mjs",
     "prebuild": "node scripts/prepare.mjs",
-    "screenshots": "npm run build && node scripts/screenshots.mjs"
+    "screenshots": "npm run build && node scripts/screenshots.mjs",
+    "security": "npm run build && node scripts/security/dast.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/merriweather": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@fontsource/orbitron": "^5.3.1",
     "@fontsource/poppins": "^5.3.1",
     "@fontsource/roboto": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
     "@preact/signals": "^2.11.4",
     "emoji-picker-element": "^1.30.0",
     "emoji-picker-element-data": "^1.9.0",

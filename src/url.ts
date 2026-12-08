@@ -19,6 +19,28 @@ function isDefaultPort(protocol: string, port: string) {
   return (protocol === 'http:' && port === '80') || (protocol === 'https:' && port === '443');
 }
 
+/** Protocolos que un enlace del tablero puede abrir. Nunca javascript:, data:, blob: ni chrome-extension:. */
+export const SAFE_PROTOCOLS = ['http:', 'https:', 'chrome:', 'file:', 'ftp:', 'edge:', 'brave:'];
+
+/** true si la URL es absoluta y usa un protocolo permitido. */
+export function isSafeUrl(raw: string): boolean {
+  try {
+    return SAFE_PROTOCOLS.includes(new URL(raw).protocol);
+  } catch {
+    return false;
+  }
+}
+
+/** Colores que aceptamos en datos guardados: hex o el hsl() que genera colorFromString. */
+export function isCssColor(v: string): boolean {
+  return /^#[0-9a-f]{3,8}$/i.test(v) || /^hsl\(\d{1,3} \d{1,3}% \d{1,3}%\)$/.test(v);
+}
+
+/** Data URL de imagen bien formada (base64 estricto), segura dentro de url("…") en CSS. */
+export function isImageDataUrl(v: string): boolean {
+  return /^data:image\/(png|jpeg|webp|gif|avif|svg\+xml|x-icon);base64,[A-Za-z0-9+/]+=*$/.test(v);
+}
+
 /** Convierte texto pegado en una URL abrible, o null si no parece una URL. */
 export function parseUserUrl(text: string): string | null {
   const s = text.trim();
@@ -26,7 +48,7 @@ export function parseUserUrl(text: string): string | null {
   const withProto = /^[a-z][a-z0-9+.-]*:/i.test(s) ? s : `https://${s}`;
   try {
     const u = new URL(withProto);
-    if (!['http:', 'https:', 'chrome:', 'file:', 'ftp:', 'edge:', 'brave:'].includes(u.protocol)) {
+    if (!SAFE_PROTOCOLS.includes(u.protocol)) {
       return null;
     }
     if ((u.protocol === 'http:' || u.protocol === 'https:') && !u.hostname.includes('.') && u.hostname !== 'localhost') {

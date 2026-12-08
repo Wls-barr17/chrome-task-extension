@@ -3,7 +3,7 @@
  * Regla de oro: un error al cargar nunca borra lo que había guardado.
  */
 import { parseAppData } from './validate';
-import { seedData } from './defaults';
+import { initialData } from './defaults';
 import { SCHEMA_VERSION, type AppData } from './types';
 
 import { CHANGED_FOLDERS_KEY, DATA_KEY, META_KEY, WRITER_KEY } from './keys';
@@ -33,21 +33,21 @@ export async function loadData(): Promise<LoadResult> {
   const got = await area().get(DATA_KEY);
   const raw = got[DATA_KEY];
   if (raw === undefined) {
-    const data = seedData();
+    const data = initialData();
     await area().set({ [DATA_KEY]: data, [WRITER_KEY]: writerId });
     return { data, firstRun: true };
   }
   const parsed = parseAppData(raw);
   if (!parsed.ok) {
     // Se guarda una copia intacta de lo dañado antes de seguir con datos nuevos.
-    const backupKey = `migrid:corrupt-${Date.now()}`;
+    const backupKey = `tessera:corrupt-${Date.now()}`;
     await area().set({ [backupKey]: raw });
-    const data = seedData();
+    const data = initialData();
     await area().set({ [DATA_KEY]: data, [WRITER_KEY]: writerId });
     return { data, firstRun: false, warning: { kind: 'corrupt', backupKey, error: parsed.error } };
   }
   if (parsed.migratedFrom !== undefined) {
-    const backupKey = `migrid:pre-migration-v${parsed.migratedFrom}-${Date.now()}`;
+    const backupKey = `tessera:pre-migration-v${parsed.migratedFrom}-${Date.now()}`;
     await area().set({ [backupKey]: raw });
     await area().set({ [DATA_KEY]: parsed.data, [WRITER_KEY]: writerId });
     return {
@@ -122,7 +122,7 @@ export async function clearChangedFolder(folderId: string) {
 
 export function backupFileName(date = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0');
-  return `migrid-backup-${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}.json`;
+  return `tessera-backup-${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}.json`;
 }
 
 export function exportJson(data: AppData): string {

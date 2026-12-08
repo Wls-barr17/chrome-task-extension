@@ -2,9 +2,9 @@
  * Enlaces del proyecto. Déjalos vacíos para ocultar el botón correspondiente.
  * Rellénalos antes de publicar.
  */
-export const REPO_URL = '';
+export const REPO_URL = 'https://github.com/Wls-barr17/chrome-task-extension';
 export const DONATE_URL = '';
-export const PRIVACY_URL = '';
+export const PRIVACY_URL = 'https://github.com/Wls-barr17/chrome-task-extension/blob/main/docs/privacy.md';
 
 /** Días de uso antes de mostrar el botón "Calificar". */
 export const RATE_AFTER_DAYS = 7;

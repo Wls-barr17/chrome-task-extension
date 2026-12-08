@@ -4,7 +4,7 @@
 
 Hacerla en un perfil limpio de Chrome (`chrome://extensions` → Modo desarrollador → Cargar descomprimida → `dist/`).
 
-1. **Instalar limpio:** se abre la bienvenida; la nueva pestaña muestra la hoja de ejemplo con 3 columnas.
+1. **Instalar limpio:** se abre la bienvenida; la nueva pestaña muestra una hoja vacía con "Importar favoritos" y "Crear columna", sin enlaces de ejemplo.
 2. **Importar:** importar 2 carpetas (una con subcarpetas) en modo aplanar y en modo separadas. Sin duplicados.
 3. **Editar:** crear columna, pegar una URL, editar la celda (emoji, letra, fondo), borrar y deshacer con Ctrl+Z.
 4. **Arrastrar:** modo edición (E), mover una celda a otra columna, reordenar columnas y hojas.
@@ -14,11 +14,14 @@ Hacerla en un perfil limpio de Chrome (`chrome://extensions` → Modo desarrolla
 8. **Exportar:** descargar el JSON; restaurarlo; probar un JSON dañado (debe avisar sin tocar nada).
 9. **Actualizar desde la versión anterior:** instalar el zip anterior, crear datos, cargar el nuevo encima y comprobar que nada se pierde.
 10. **Dos pestañas:** cambiar algo en una y ver que la otra se actualiza.
+11. **Fondos:** probar las 7 escenas en varias paletas; subir una imagen propia y quitarla; ver que la animación se pausa al cambiar de pestaña.
+12. **Tema propio y pestaña:** crear un tema, copiar el código y pegarlo en otro perfil; cambiar el ícono y el título de la pestaña.
 
 ## Lista antes de publicar
 
 - [ ] Las 5 hojas funcionan y el límite se respeta
-- [ ] Los 3 temas y las 5 fuentes se ven bien y persisten
+- [ ] Los 3 temas, el tema propio y las 8 fuentes se ven bien y persisten
+- [ ] `npm audit --omit=dev` sin vulnerabilidades y `npm run security` en verde (ver `docs/security-audit.md`)
 - [ ] Importar favoritos funciona con un árbol grande
 - [ ] Exportar e importar JSON funcionan sin perder datos
 - [ ] Favicons y letra de respaldo se ven en todos los temas
@@ -31,4 +34,4 @@ Hacerla en un perfil limpio de Chrome (`chrome://extensions` → Modo desarrolla
 - [ ] Justificación de permisos escrita (`docs/store-listing.md`)
 - [ ] `version` subida en `package.json` (el manifest la toma de ahí)
 - [ ] Entrada nueva en `CHANGELOG.md` y etiqueta en git (`git tag v1.0.0`)
-- [ ] `npm run zip` y subir `release/migrid-<versión>.zip`
+- [ ] `npm run zip` y subir `release/tessera-<versión>.zip`

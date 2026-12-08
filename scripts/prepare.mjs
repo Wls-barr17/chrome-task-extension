@@ -22,7 +22,7 @@ function copy(from, to) {
 // ---------- fuentes ----------
 const fonts = [
   ['@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'inter-latin-wght-normal.woff2'],
-  ...['roboto', 'poppins', 'jetbrains-mono', 'merriweather'].flatMap((f) =>
+  ...['roboto', 'poppins', 'jetbrains-mono', 'merriweather', 'space-grotesk', 'nunito', 'orbitron'].flatMap((f) =>
     [400, 700].map((w) => [`@fontsource/${f}/files/${f}-latin-${w}-normal.woff2`, `${f}-latin-${w}-normal.woff2`]),
   ),
 ];

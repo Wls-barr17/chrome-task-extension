@@ -1,8 +1,9 @@
-import { useEffect } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import type { FunctionComponent } from 'preact';
 import * as A from '../actions';
 import { t } from '../i18n';
 import { CHANGED_FOLDERS_KEY, getChangedFolders } from '../storage';
-import { data, editMode, firstRun, loadWarning, sheet, undo, update } from '../store';
+import { data, editMode, loadWarning, settings, sheet, undo, update } from '../store';
 import {
   changedFolders,
   contextMenu,
@@ -24,8 +25,9 @@ import { Grid } from './Grid';
 import { ImportModal } from './ImportModal';
 import { ConfirmDialog, ContextMenu, EmojiPopover, PromptDialog, Toasts } from './Overlays';
 import { QuickSearch } from './QuickSearch';
-import { SettingsPanel } from './SettingsPanel';
 import { SheetTabs } from './SheetTabs';
+import { Background } from './Background';
+import { Clock } from './Clock';
 
 const anyOverlay = () =>
   !!(
@@ -89,9 +91,25 @@ function onPaste(e: ClipboardEvent) {
   void addUrlToColumn(target, url);
 }
 
+/** El panel de ajustes se carga la primera vez que se abre. */
+function LazySettings() {
+  const [Panel, setPanel] = useState<FunctionComponent | null>(null);
+  const open = settingsOpen.value;
+  useEffect(() => {
+    if (open && !Panel)
+      import('./SettingsPanel')
+        .then((m) => setPanel(() => m.SettingsPanel))
+        // Si la extensión se actualizó con esta pestaña abierta, los archivos viejos ya no existen: recargar.
+        .catch(() => location.reload());
+  }, [open]);
+  return Panel ? <Panel /> : null;
+}
+
 export function App() {
   const s = sheet.value;
   const edit = editMode.value;
+  const st = settings.value;
+  const hasBg = !!st && st.background !== 'none';
 
   useEffect(() => {
     addEventListener('keydown', onKeyDown);
@@ -122,7 +140,8 @@ export function App() {
   if (!s) return null;
 
   return (
-    <div class={'app' + (edit ? ' editing' : '')}>
+    <div class={'app' + (edit ? ' editing' : '') + (hasBg ? ' has-bg' : '')}>
+      <Background />
       <header class="topbar">
         <SheetTabs />
         <div class="topbar-actions">
@@ -154,29 +173,19 @@ export function App() {
         </div>
       </header>
 
-      {firstRun.value && (
-        <div class="banner" role="note">
-          <span>👋 {t('welcomeBanner')}</span>
-          <button class="btn btn-primary btn-small" onClick={() => ((importOpen.value = true), (firstRun.value = false))}>
-            ⭐ {t('importMyBookmarks')}
-          </button>
-          <button class="icon-btn" aria-label={t('close')} onClick={() => (firstRun.value = false)}>
-            ✕
-          </button>
-        </div>
-      )}
-
       {edit && (
         <div class="edit-hint" role="status">
           {t('editModeOn')}
         </div>
       )}
 
+      {st?.showClock && <Clock />}
+
       <main id="main" role="tabpanel" aria-label={s.name}>
         <Grid sheet={s} />
       </main>
 
-      <SettingsPanel />
+      <LazySettings />
       <ImportModal />
       <QuickSearch />
       <CellEditor />

@@ -2,6 +2,26 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [SemVer](https://semver.org/lang/es/).
 
+## [1.1.0] - 2026-12-07
+
+### Añadido
+
+- Nombre nuevo: **Tessera** (antes MiGrid).
+- Fondos animados en 3D: Horizonte, Hiperespacio, Planeta, Ondas, Cubos, Red y Aurora, en seis gamas (verde, azul, rojo, amarillo, morado y arcoíris). Velocidad, animación on/off, oscurecer y desenfoque. Se pausan con la pestaña oculta y respetan "reducir movimiento".
+- Fondo propio: sube una imagen PNG, JPG, WebP, AVIF o GIF; se reduce a 2560 px y se guarda solo en tu equipo.
+- Tema propio: 4 colores y base clara u oscura, seis puntos de partida, verificación de contraste y código para compartir el tema.
+- Tres fuentes nuevas: Space Grotesk, Nunito y Orbitron.
+- Ícono y título de la pestaña editables (emoji o imagen propia).
+- Reloj con saludo opcional.
+- Panel de ajustes en pestañas (Apariencia, Fondo, Pestaña, Datos, Más), cargado solo al abrirlo.
+- Página de bienvenida rediseñada: demo animada en la portada (un puntero importa, arrastra, busca, cambia tema, fondo y pestaña, en 6 capítulos con pausa) y fondos de prueba en vivo.
+
+### Cambiado
+
+- La primera vez el tablero arranca vacío: ya no trae enlaces de ejemplo (GitHub, Figma, BBC…). Se ofrece importar favoritos o crear una columna.
+- Las cargas diferidas (ajustes, escenas, emojis) y copiar al portapapeles ya no dejan errores sin capturar; si la extensión se actualizó con la pestaña abierta, los ajustes recargan la página.
+- Los íconos de sitio que Chrome no conoce muestran la letra en vez del globo gris.
+
 ## [1.0.0] - 2026-12-07
 
 Primera versión.

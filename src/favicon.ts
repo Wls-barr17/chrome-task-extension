@@ -43,9 +43,9 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
   });
 }
 
-function getGenericSignature() {
+export function getGenericSignature() {
   if (!genericSignature) {
-    genericSignature = loadImage(faviconUrl('https://migrid.invalid/', 32)).then((img) => (img ? signatureOf(img) : null));
+    genericSignature = loadImage(faviconUrl('https://tessera.invalid/', 32)).then((img) => (img ? signatureOf(img) : null));
   }
   return genericSignature;
 }

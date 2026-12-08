@@ -13,11 +13,12 @@ import { appData, sheetWith } from './helpers';
 import { store } from './setup';
 
 describe('loadData', () => {
-  it('la primera vez crea una hoja de ejemplo con 3 columnas', async () => {
+  it('la primera vez crea una hoja vacía, sin enlaces de ejemplo', async () => {
     const r = await loadData();
     expect(r.firstRun).toBe(true);
     expect(r.data.sheets).toHaveLength(1);
-    expect(r.data.sheets[0].columns).toHaveLength(3);
+    expect(r.data.sheets).toHaveLength(1);
+    expect(r.data.sheets[0].columns).toHaveLength(0); // sin enlaces de ejemplo
     expect(store[DATA_KEY]).toEqual(r.data);
   });
 
@@ -36,7 +37,7 @@ describe('loadData', () => {
     const r = await loadData();
     expect(r.warning?.kind).toBe('corrupt');
     const key = r.warning && 'backupKey' in r.warning ? r.warning.backupKey : '';
-    expect(key).toMatch(/^migrid:corrupt-/);
+    expect(key).toMatch(/^tessera:corrupt-/);
     expect(store[key]).toEqual(broken);
   });
 });
@@ -84,5 +85,5 @@ describe('varias pestañas', () => {
 });
 
 it('nombre del archivo de respaldo', () => {
-  expect(backupFileName(new Date(2026, 0, 5))).toBe('migrid-backup-2026-01-05.json');
+  expect(backupFileName(new Date(2026, 0, 5))).toBe('tessera-backup-2026-01-05.json');
 });
