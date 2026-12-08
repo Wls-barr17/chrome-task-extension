@@ -14,15 +14,16 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "npm run build && playwright test",
+    "test:e2e": "npm run build -- --mode public && playwright test",
     "icons": "node scripts/prepare.mjs --icons",
-    "zip": "npm run build && node scripts/zip.mjs",
+    "zip": "npm run build -- --mode public && node scripts/zip.mjs",
     "prepare:assets": "node scripts/prepare.mjs",
     "predev": "node scripts/prepare.mjs",
     "prebuild": "node scripts/prepare.mjs",
-    "screenshots": "npm run build && node scripts/screenshots.mjs",
-    "security": "npm run build && node scripts/security/dast.mjs",
-    "pitch": "npm run build && node scripts/record-pitch.mjs"
+    "screenshots": "npm run build -- --mode public && node scripts/screenshots.mjs",
+    "security": "npm run build -- --mode public && node scripts/security/dast.mjs",
+    "pitch": "npm run build -- --mode public && node scripts/record-pitch.mjs",
+    "backgrounds:sitcoms": "node scripts/get-sitcom-backgrounds.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

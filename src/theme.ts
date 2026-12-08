@@ -146,8 +146,11 @@ export function bindAppearance() {
     try {
       localStorage.setItem('tessera:theme', theme);
       localStorage.setItem('tessera:themeVars', theme === 'custom' ? (root.getAttribute('style') ?? '') : '');
-      const scene = s.background !== 'none' && s.background !== 'image';
-      localStorage.setItem('tessera:ground', scene ? PALETTES[s.bgPalette].ground : s.background === 'image' ? '#000' : '');
+      const scene = s.background !== 'none' && s.background !== 'image' && s.background !== 'personal';
+      localStorage.setItem(
+        'tessera:ground',
+        scene ? PALETTES[s.bgPalette].ground : s.background === 'image' || s.background === 'personal' ? '#000' : '',
+      );
     } catch {}
   };
   effect(apply);

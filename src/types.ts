@@ -52,7 +52,8 @@ export interface CustomTheme {
 }
 
 export type SceneName = 'synthwave' | 'warp' | 'globe' | 'waves' | 'cubes' | 'plexus' | 'aurora' | 'rain' | 'sirens';
-export type BackgroundKind = 'none' | SceneName | 'image';
+/** 'personal' = una imagen de la carpeta personal/ (solo en el equipo de quien la compila). */
+export type BackgroundKind = 'none' | SceneName | 'image' | 'personal';
 export type BgPalette = 'green' | 'blue' | 'red' | 'yellow' | 'purple' | 'rainbow';
 
 export type TabIcon = { kind: 'default' } | { kind: 'emoji'; value: string } | { kind: 'image'; dataUrl: string };
@@ -87,6 +88,8 @@ export interface Settings {
   bgTilt: boolean;
   /** Texto del letrero de neón de la escena Lluvia (vacío = "PUB"). */
   bgSign: string;
+  /** id del fondo personal elegido (ver src/personal.ts). */
+  bgPersonal: string;
   tabIcon: TabIcon;
   /** Título de la pestaña; vacío = el predeterminado. */
   tabTitle: string;
@@ -103,7 +106,7 @@ export interface AppData {
 export const THEMES: ThemeSetting[] = ['light', 'dark', 'pastel', 'system', 'custom'];
 export const FONTS: FontName[] = ['inter', 'roboto', 'poppins', 'jetbrains', 'merriweather', 'spacegrotesk', 'nunito', 'orbitron'];
 export const SCENES: SceneName[] = ['synthwave', 'warp', 'globe', 'waves', 'cubes', 'plexus', 'aurora', 'rain', 'sirens'];
-export const BACKGROUNDS: BackgroundKind[] = ['none', ...SCENES, 'image'];
+export const BACKGROUNDS: Exclude<BackgroundKind, 'personal'>[] = ['none', ...SCENES, 'image'];
 export const BG_PALETTES: BgPalette[] = ['green', 'blue', 'red', 'yellow', 'purple', 'rainbow'];
 export const DENSITIES: Density[] = ['compact', 'comfy', 'spacious'];
 export const SHAPES: CellShape[] = ['rect', 'pill', 'card'];

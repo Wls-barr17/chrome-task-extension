@@ -400,6 +400,10 @@ export const messages = m({
     en: 'Pixel art turns your image into blocks and makes its lights twinkle. 3D motion tilts it slightly toward your pointer.',
   },
   bgSign: { es: 'Letrero de neón', en: 'Neon sign' },
+  bgPersonalNote: {
+    es: 'Los fondos con nombre propio vienen de tu carpeta personal/: solo existen en este equipo.',
+    en: 'Named backgrounds come from your personal/ folder: they only exist on this computer.',
+  },
   bgSignNote: {
     es: 'El letrero sobre la puerta del bar. Vacío muestra "PUB".',
     en: 'The sign above the bar door. Leave it empty for "PUB".',

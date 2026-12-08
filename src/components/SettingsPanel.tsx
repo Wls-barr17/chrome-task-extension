@@ -1,4 +1,5 @@
 import { Fragment } from 'preact';
+import { loadPersonal, personalBgs } from '../personal';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { DONATE_URL, PRIVACY_URL, RATE_AFTER_DAYS, REPO_URL, storeReviewUrl } from '../config';
 import { t } from '../i18n';
@@ -334,7 +335,9 @@ function SceneThumb({ scene, palette }: { scene: SceneName; palette: Settings['b
 function BgTab({ s }: { s: Settings }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
-  const isScene = s.background !== 'none' && s.background !== 'image';
+  const isScene = s.background !== 'none' && s.background !== 'image' && s.background !== 'personal';
+  const isPersonal = s.background === 'personal';
+  useEffect(() => loadPersonal(), []);
 
   const upload = async (f: File) => {
     setBusy(true);
@@ -351,7 +354,7 @@ function BgTab({ s }: { s: Settings }) {
     }
   };
 
-  const thumb = (k: BackgroundKind) => {
+  const thumb = (k: Exclude<BackgroundKind, 'personal'>) => {
     if (k === 'none') return <span class="thumb-none" />;
     if (k === 'image')
       return wallpaper.value ? (
@@ -380,8 +383,45 @@ function BgTab({ s }: { s: Settings }) {
               <span class="bg-name">{t(`bg_${k}`)}</span>
             </label>
           ))}
+          {personalBgs.value.map((b) => (
+            <label key={'p-' + b.id} class={'bg-opt' + (isPersonal && s.bgPersonal === b.id ? ' on' : '')}>
+              <input
+                type="radio"
+                name="bg"
+                checked={isPersonal && s.bgPersonal === b.id}
+                onChange={() => {
+                  set('bgPersonal', b.id);
+                  set('background', 'personal');
+                }}
+              />
+              <span class="bg-thumb">
+                <span class="thumb-img thumb-pixel" style={{ backgroundImage: `url("${b.url}")` }} />
+              </span>
+              <span class="bg-name">{b.name}</span>
+            </label>
+          ))}
         </div>
+        {personalBgs.value.length > 0 && <p class="muted small">{t('bgPersonalNote')}</p>}
       </section>
+
+      {isPersonal && (
+        <section class="panel-section">
+          <div class="field toggles">
+            <Toggle checked={s.bgAnimate} onChange={(v) => set('bgAnimate', v)} label={t('bgAnimate')} />
+            <Toggle checked={s.bgTilt} onChange={(v) => set('bgTilt', v)} label={t('bgTilt')} />
+          </div>
+          <Range
+            id="bg-speed"
+            label={t('bgSpeed')}
+            value={s.bgSpeed}
+            min={0.25}
+            max={2}
+            step={0.25}
+            unit="×"
+            onInput={(v) => set('bgSpeed', v)}
+          />
+        </section>
+      )}
 
       {isScene && (
         <section class="panel-section">

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "my-bar",
+    "name": "My bar",
+    "image": "bar.jpg",
+    "fit": "cover",
+    "crop": { "x": 0, "y": 0, "w": 1, "h": 1 },
+    "pixel": 4,
+    "fx": "rain"
+  },
+  {
+    "id": "my-poster",
+    "name": "My poster",
+    "image": "poster.jpg",
+    "fit": "contain",
+    "align": 0.8,
+    "background": "auto",
+    "pixel": 4,
+    "fx": "sirens"
+  }
+]

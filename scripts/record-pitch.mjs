@@ -8,13 +8,18 @@ import { chromium } from '@playwright/test';
 import gifenc from 'gifenc';
 import { PNG } from 'pngjs';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const { GIFEncoder, quantize, applyPalette } = gifenc;
 const root = join(import.meta.dirname, '..');
 const dist = join(root, 'dist');
+// Nunca publicar ni fotografiar los fondos personales (carpeta personal/, solo local).
+if (existsSync(join(dist, 'personal'))) {
+  console.error('dist/ incluye personal/. Compila con: npm run build -- --mode public');
+  process.exit(1);
+}
 const lang = process.argv[2] ?? 'en';
 const out = join(root, 'store-assets', lang);
 mkdirSync(out, { recursive: true });

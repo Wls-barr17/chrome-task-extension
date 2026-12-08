@@ -60,6 +60,7 @@ The video above shows the six things you'll do most. The same tour also plays on
   - [Build from source](#build-from-source)
 - [How to use it](#how-to-use-it)
 - [Features](#features)
+- [Bonus: 3 special sitcom backgrounds](#bonus-3-special-sitcom-backgrounds)
 - [Screenshots](#screenshots)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [FAQ](#faq)
@@ -188,6 +189,7 @@ If you have Tessera open in several tabs, a change in one shows up in the others
 
 - **Nine animated backgrounds**: Horizon, Hyperspace, Planet, Waves, Cubes, Network, Aurora, Rain and Sirens. Each comes in **green, blue, red, yellow, purple or rainbow**, with speed, dim and blur controls. They pause when the tab is hidden and respect your system's "reduce motion" setting.
 - **Your own wallpaper**: upload a PNG, JPG, WebP, AVIF or GIF. It is resized on your device and never uploaded anywhere. Optional **pixel art** effect with twinkling lights and **3D tilt** that follows your pointer.
+- **Personal backgrounds**: if you build from source, add your own images as extra backgrounds with 3D parallax, and optionally grab the [3 special sitcom backgrounds](#bonus-3-special-sitcom-backgrounds).
 - **Custom theme**: pick four colors (background, columns, text, accent) on a light or dark base, or start from one of six presets. Tessera checks text contrast for you, and you can share a theme as a short code.
 - Built-in **Light, Dark and Pastel** themes, or follow the system.
 - **8 bundled fonts**: Inter, Roboto, Poppins, JetBrains Mono, Merriweather, Space Grotesk, Nunito and Orbitron.
@@ -199,6 +201,28 @@ If you have Tessera open in several tabs, a change in one shows up in the others
 
 - Export and restore a **JSON backup** at any time. Backups are validated before anything is replaced.
 - Available in **English and Spanish**.
+
+## Bonus: 3 special sitcom backgrounds
+
+Fan of _How I Met Your Mother_ or _Brooklyn Nine-Nine_? There's an optional pack of three special backgrounds, animated in 3D: the image shifts and tilts gently as you move the mouse.
+
+| Background  | What it is                                                                                  |
+| ----------- | ------------------------------------------------------------------------------------------- |
+| **Barney**  | The gang as silhouettes in suits and dresses, with the orange umbrella, on a red background |
+| **HIMYM**   | Barney raising a glass with Ted and Robin at the bar                                        |
+| **Peralta** | Jake in his sunglasses, with the squad reflected in the lenses, next to the show's title    |
+
+They work with the **build from source** install:
+
+```bash
+npm run backgrounds:sitcoms   # downloads the 3 images to personal/
+npm run build                 # adds them to the extension
+```
+
+Then reload Tessera in `chrome://extensions` and pick them in **Settings → Background**. They appear at the end of the list.
+
+> [!NOTE]
+> These images belong to their owners, so they are **not included in this repository** or in the Chrome Web Store version. The script downloads them from their original public sources (Favim, WallpaperCat and Alpha Coders) straight to your own computer, for personal use. The `personal/` folder is ignored by git.
 
 ## Screenshots
 
@@ -275,6 +299,10 @@ npm run security            # Builds and runs the dynamic security checks
 For the first E2E run, install the browser with `npx playwright install chromium`.
 
 The stack is Manifest V3, [Vite](https://vite.dev/) with [CRXJS](https://crxjs.dev/), [Preact](https://preactjs.com/) with Signals, and TypeScript. Backgrounds are drawn with plain Canvas 2D and a small perspective projection, with no 3D library. The new tab's initial JavaScript is under 150 KB; the settings panel, emoji picker and background scenes load only when they are needed.
+
+### Personal backgrounds (local only)
+
+Copy `personal.example/` to `personal/` (or run `npm run backgrounds:sitcoms` for the [sitcom pack](#bonus-3-special-sitcom-backgrounds)), drop your images in it and list them in `backgrounds.json` (fields are explained in `personal.example/README.md`). `npm run build` adds them to Settings → Background with pixel art, 3D parallax and an animated layer (rain, sirens or lights). The folder is git-ignored, and the store zip, screenshots and tests always build with `--mode public`, so those images never leave your computer.
 
 ## Project structure
 
