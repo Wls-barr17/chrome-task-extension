@@ -393,6 +393,17 @@ export const messages = m({
   },
   bgDim: { es: 'Oscurecer', en: 'Dim' },
   bgBlur: { es: 'Desenfoque', en: 'Blur' },
+  bgPixel: { es: 'Pixel art (0 = sin efecto)', en: 'Pixel art (0 = off)' },
+  bgTilt: { es: 'Movimiento 3D con el puntero', en: '3D motion with the pointer' },
+  bgFxNote: {
+    es: 'El pixel art convierte tu imagen en bloques y hace titilar sus luces. El movimiento 3D la inclina un poco hacia donde mueves el puntero.',
+    en: 'Pixel art turns your image into blocks and makes its lights twinkle. 3D motion tilts it slightly toward your pointer.',
+  },
+  bgSign: { es: 'Letrero de neón', en: 'Neon sign' },
+  bgSignNote: {
+    es: 'El letrero sobre la puerta del bar. Vacío muestra "PUB".',
+    en: 'The sign above the bar door. Leave it empty for "PUB".',
+  },
   wallpaper: { es: 'Tu wallpaper', en: 'Your wallpaper' },
   wallpaperChange: { es: 'Subir otra imagen', en: 'Upload another image' },
   wallpaperRemove: { es: 'Quitar', en: 'Remove' },

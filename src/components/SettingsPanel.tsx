@@ -413,6 +413,20 @@ function BgTab({ s }: { s: Settings }) {
             onInput={(v) => set('bgSpeed', v)}
           />
           <p class="muted small">{t('bgBattery')}</p>
+          {s.background === 'rain' && (
+            <label class="field" for="bg-sign">
+              <span class="field-label">{t('bgSign')}</span>
+              <input
+                id="bg-sign"
+                class="input"
+                maxLength={24}
+                placeholder="PUB"
+                value={s.bgSign}
+                onInput={(e) => set('bgSign', e.currentTarget.value)}
+              />
+              <span class="muted small">{t('bgSignNote')}</span>
+            </label>
+          )}
         </section>
       )}
 
@@ -438,6 +452,11 @@ function BgTab({ s }: { s: Settings }) {
             )}
           </div>
           <Range id="bg-blur" label={t('bgBlur')} value={s.bgBlur} min={0} max={20} unit="px" onInput={(v) => set('bgBlur', v)} />
+          <Range id="bg-pixel" label={t('bgPixel')} value={s.bgPixel} min={0} max={16} unit="px" onInput={(v) => set('bgPixel', v)} />
+          <div class="field toggles">
+            <Toggle checked={s.bgTilt} onChange={(v) => set('bgTilt', v)} label={t('bgTilt')} />
+          </div>
+          <p class="muted small">{t('bgFxNote')}</p>
           <p class="muted small">{t('wallpaperNote')}</p>
         </section>
       )}

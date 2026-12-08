@@ -162,9 +162,9 @@ Click **Settings** (⚙) in the top right. The panel has five tabs:
 
 **Custom theme.** Choose a light or dark base and four colors: background, columns, text and accent. Tessera works out the rest (borders, hover, focus) and tells you if the text contrast is too low to read comfortably. Start from one of six presets (Terminal, Ocean, Crimson, Honey, Paper, Mint). **Copy theme code** gives you a short text you can share; paste someone else's code to use their theme.
 
-**Backgrounds.** The nine scenes are Horizon (a retro grid with a striped sun), Hyperspace (a starfield), Planet (a dotted globe with rings), Waves (a wireframe sea), Cubes (floating wireframe cubes), Network (connected points), Aurora (soft moving light), Rain (a city street at night in the rain, with someone crossing under an umbrella in your palette color) and Sirens (the city lit by the red and blue strobes of a patrol car). Each comes in green, blue, red, yellow, purple or rainbow. They're drawn by your computer in real time, pause when the tab isn't visible, and stay still if your system asks for reduced motion.
+**Backgrounds.** The nine scenes are Horizon (a retro grid with a striped sun), Hyperspace (a starfield), Planet (a dotted globe with rings), Waves (a wireframe sea), Cubes (floating wireframe cubes), Network (connected points), Aurora (soft moving light), Rain (a city street at night in the rain, with someone crossing under a yellow umbrella in front of a cozy bar whose neon sign you can rename in settings) and Sirens (the city lit by the red and blue strobes of a patrol car). Each comes in green, blue, red, yellow, purple or rainbow. They're drawn by your computer in real time, pause when the tab isn't visible, and stay still if your system asks for reduced motion.
 
-**Your own wallpaper.** Choose **My image** and pick a PNG, JPG, WebP, AVIF or GIF. Large photos are resized to 2560 px on your computer before saving. The image is never uploaded anywhere.
+**Your own wallpaper.** Choose **My image** and pick a PNG, JPG, WebP, AVIF or GIF. Large photos are resized to 2560 px on your computer before saving. The image is never uploaded anywhere. Two optional effects bring it to life: **Pixel art** turns it into blocks and makes its bright spots twinkle like lights, and **3D motion** tilts it gently toward your pointer.
 
 ### Backups and moving to another computer
 
@@ -187,7 +187,7 @@ If you have Tessera open in several tabs, a change in one shows up in the others
 **Look**
 
 - **Nine animated backgrounds**: Horizon, Hyperspace, Planet, Waves, Cubes, Network, Aurora, Rain and Sirens. Each comes in **green, blue, red, yellow, purple or rainbow**, with speed, dim and blur controls. They pause when the tab is hidden and respect your system's "reduce motion" setting.
-- **Your own wallpaper**: upload a PNG, JPG, WebP, AVIF or GIF. It is resized on your device and never uploaded anywhere.
+- **Your own wallpaper**: upload a PNG, JPG, WebP, AVIF or GIF. It is resized on your device and never uploaded anywhere. Optional **pixel art** effect with twinkling lights and **3D tilt** that follows your pointer.
 - **Custom theme**: pick four colors (background, columns, text, accent) on a light or dark base, or start from one of six presets. Tessera checks text contrast for you, and you can share a theme as a short code.
 - Built-in **Light, Dark and Pastel** themes, or follow the system.
 - **8 bundled fonts**: Inter, Roboto, Poppins, JetBrains Mono, Merriweather, Space Grotesk, Nunito and Orbitron.

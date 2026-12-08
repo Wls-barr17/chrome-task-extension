@@ -106,6 +106,17 @@ describe('ajustes nuevos', () => {
     expect(s.customTheme.bg).toMatch(/^#[0-9a-f]{6}$/);
   });
 
+  it('efectos del wallpaper y letrero: límites y caracteres de control', () => {
+    const d = appData() as unknown as { settings: Record<string, unknown> };
+    Object.assign(d.settings, { bgPixel: 99, bgTilt: 'sí', bgSign: "Mac\u0000Laren\u001b's Pub de la esquina 123456" });
+    const r = parseAppData(d);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.data.settings.bgPixel).toBe(16);
+    expect(r.data.settings.bgTilt).toBe(false);
+    expect(r.data.settings.bgSign).toBe("MacLaren's Pub de la esq");
+  });
+
   it('8 fuentes y 6 paletas con colores válidos', () => {
     expect(FONTS).toHaveLength(8);
     for (const p of BG_PALETTES) {

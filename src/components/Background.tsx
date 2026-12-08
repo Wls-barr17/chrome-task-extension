@@ -5,6 +5,7 @@ import { settings } from '../store';
 import type { SceneName } from '../types';
 import { loadWallpaper } from '../wallpaper';
 import type { Runner } from '../backgrounds/scenes';
+import type { PixelRunner } from '../backgrounds/pixelImage';
 
 export const wallpaper = signal<string | null>(null);
 let wallpaperLoaded = false;
@@ -37,7 +38,7 @@ export function Background() {
   useEffect(() => {
     if (!isScene || !s) return;
     let cancelled = false;
-    const opts = { scene: kind as SceneName, palette: s.bgPalette, speed: s.bgSpeed, animate: s.bgAnimate };
+    const opts = { scene: kind as SceneName, palette: s.bgPalette, speed: s.bgSpeed, animate: s.bgAnimate, sign: s.bgSign };
     if (runner.current) {
       runner.current.update(opts);
       return;
@@ -51,7 +52,7 @@ export function Background() {
     return () => {
       cancelled = true;
     };
-  }, [isScene, kind, s?.bgPalette, s?.bgSpeed, s?.bgAnimate]);
+  }, [isScene, kind, s?.bgPalette, s?.bgSpeed, s?.bgAnimate, s?.bgSign]);
 
   useEffect(() => {
     if (!isScene && runner.current) {
@@ -61,15 +62,73 @@ export function Background() {
   }, [isScene]);
   useEffect(() => () => runner.current?.stop(), []);
 
-  if (!s || kind === 'none') return null;
+  // Wallpaper en pixel art: se dibuja en un canvas propio.
   const img = kind === 'image' ? wallpaper.value : null;
+  const pixel = kind === 'image' && img ? (s?.bgPixel ?? 0) : 0;
+  const pixCanvas = useRef<HTMLCanvasElement>(null);
+  const pixRunner = useRef<PixelRunner | null>(null);
+  useEffect(() => {
+    pixRunner.current?.stop();
+    pixRunner.current = null;
+    if (!pixel || !img) return;
+    let cancelled = false;
+    import('../backgrounds/pixelImage')
+      .then(({ runPixelImage }) => {
+        if (!cancelled && pixCanvas.current) pixRunner.current = runPixelImage(pixCanvas.current, img, pixel);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      pixRunner.current?.stop();
+      pixRunner.current = null;
+    };
+  }, [img, pixel > 0]);
+  useEffect(() => {
+    if (pixel) pixRunner.current?.update({ pixel });
+  }, [pixel]);
+
+  // Inclinación 3D siguiendo el puntero.
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const tilt = kind === 'image' && !!img && !!s?.bgTilt;
+  useEffect(() => {
+    if (!tilt || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const onMove = (e: PointerEvent) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const el = tiltRef.current;
+        if (!el) return;
+        const x = e.clientX / innerWidth - 0.5;
+        const y = e.clientY / innerHeight - 0.5;
+        el.style.setProperty('--ry', `${(x * 7).toFixed(2)}deg`);
+        el.style.setProperty('--rx', `${(-y * 5).toFixed(2)}deg`);
+        el.style.setProperty('--px', `${(-x * 18).toFixed(1)}px`);
+        el.style.setProperty('--py', `${(-y * 12).toFixed(1)}px`);
+      });
+    };
+    addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, [tilt]);
+
+  if (!s || kind === 'none') return null;
+  const blur = s.bgBlur ? `blur(${s.bgBlur}px)` : undefined;
 
   return (
     <div class="bg-layer" aria-hidden="true">
       {isScene && <canvas ref={canvas} class="bg-canvas" />}
       {kind === 'image' &&
         (img ? (
-          <div class="bg-image" style={{ backgroundImage: `url("${img}")`, filter: s.bgBlur ? `blur(${s.bgBlur}px)` : undefined }} />
+          <div ref={tiltRef} class={'bg-tilt' + (tilt ? ' on' : '')}>
+            {pixel ? (
+              <canvas ref={pixCanvas} class="bg-image bg-pixel" style={{ filter: blur }} />
+            ) : (
+              <div class="bg-image" style={{ backgroundImage: `url("${img}")`, filter: blur }} />
+            )}
+          </div>
         ) : (
           <div class="bg-image bg-image-empty" />
         ))}

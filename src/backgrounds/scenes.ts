@@ -11,7 +11,7 @@ export interface Scene {
 }
 
 type Ctx = CanvasRenderingContext2D;
-type SceneFactory = (ctx: Ctx, w: number, h: number, p: Palette) => Scene;
+type SceneFactory = (ctx: Ctx, w: number, h: number, p: Palette, o: { sign: string }) => Scene;
 
 /** Generador pseudoaleatorio con semilla: cada escena se ve igual al abrir. */
 function rng(seed = 7) {
@@ -525,7 +525,7 @@ function drawSkyline(
 }
 
 /** Calle de Nueva York de noche, con lluvia y alguien que cruza con paraguas del color de la paleta. */
-const rain: SceneFactory = (ctx, w, h, p) => {
+const rain: SceneFactory = (ctx, w, h, p, o) => {
   let W = w;
   let H = h;
   const far = skyline(11, 40, 0.22, 0.46);
@@ -556,6 +556,70 @@ const rain: SceneFactory = (ctx, w, h, p) => {
       ctx.fillRect(0, 0, W, street);
       drawSkyline(ctx, W, street, H, far, '#0b0f1c', (hv) => (hv < 0.2 ? 'rgba(255,214,140,0.28)' : null), t, 0.7);
       drawSkyline(ctx, W, street, H, near, '#070910', (hv) => (hv < 0.22 ? alpha(warm[Math.floor(hv * 30) % 3], 0.45 + hv * 2) : null), t);
+
+      // El bar: fachada baja con ventanales cálidos y letrero de neón sobre la puerta.
+      const bx = W * 0.58;
+      const bw = Math.min(W * 0.3, 520);
+      const bh = H * 0.2;
+      const btop = street - bh;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#1a0f0c';
+      ctx.fillRect(bx, btop, bw, bh);
+      ctx.fillStyle = '#2a1712';
+      ctx.fillRect(bx - 6, btop - 10, bw + 12, 12);
+      const door = { x: bx + bw * 0.42, w: bw * 0.16 };
+      const glow = 0.85 + 0.15 * Math.sin(t * 0.003) * Math.sin(t * 0.0071);
+      for (const [x0, x1] of [
+        [bx + bw * 0.06, door.x - bw * 0.04],
+        [door.x + door.w + bw * 0.04, bx + bw * 0.94],
+      ]) {
+        const wy = btop + bh * 0.3;
+        const wh = bh * 0.55;
+        const g = ctx.createLinearGradient(0, wy, 0, wy + wh);
+        g.addColorStop(0, `rgba(255,176,84,${(0.85 * glow).toFixed(3)})`);
+        g.addColorStop(1, `rgba(196,98,40,${(0.75 * glow).toFixed(3)})`);
+        ctx.fillStyle = g;
+        ctx.fillRect(x0, wy, x1 - x0, wh);
+        // Marcos de la ventana y siluetas dentro.
+        ctx.fillStyle = '#1a0f0c';
+        for (let k = 1; k < 3; k++) ctx.fillRect(x0 + ((x1 - x0) * k) / 3 - 1.5, wy, 3, wh);
+        ctx.fillRect(x0, wy + wh * 0.45, x1 - x0, 3);
+        ctx.fillStyle = 'rgba(40,18,10,0.75)';
+        for (let k = 0; k < 2; k++) {
+          const sx = x0 + (x1 - x0) * (0.25 + k * 0.45) + Math.sin(t * 0.0006 + k * 2) * 3;
+          ctx.beginPath();
+          ctx.arc(sx, wy + wh * 0.55, wh * 0.11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(sx - wh * 0.13, wy + wh * 0.66, wh * 0.26, wh * 0.34);
+        }
+      }
+      ctx.fillStyle = '#0d0706';
+      ctx.fillRect(door.x, btop + bh * 0.22, door.w, bh * 0.78);
+      ctx.fillStyle = `rgba(255,170,80,${(0.5 * glow).toFixed(3)})`;
+      ctx.fillRect(door.x + door.w * 0.18, btop + bh * 0.3, door.w * 0.64, bh * 0.22);
+      // Letrero de neón con el texto que elija la persona.
+      const label = (o.sign || 'PUB').trim();
+      const signW = bw * 0.86;
+      const signY = btop - bh * 0.36;
+      let fs = bh * 0.3;
+      ctx.font = `700 ${fs}px Merriweather, Georgia, serif`;
+      const tw = ctx.measureText(label).width;
+      if (tw > signW) {
+        fs *= signW / tw;
+        ctx.font = `700 ${fs}px Merriweather, Georgia, serif`;
+      }
+      // Parpadeo ocasional, como un neón viejo.
+      const flick = Math.sin(t * 0.0013) > 0.985 ? 0.35 : 1;
+      ctx.fillStyle = '#120a08';
+      ctx.fillRect(bx + bw / 2 - signW / 2 - 10, signY - fs * 0.85, signW + 20, fs * 1.25);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.shadowColor = '#ff6a2b';
+      ctx.shadowBlur = 22 * flick;
+      ctx.fillStyle = flick < 1 ? '#7a3a1c' : '#ffd9a8';
+      ctx.fillText(label, bx + bw / 2, signY);
+      ctx.shadowBlur = 0;
+      ctx.textAlign = 'start';
 
       // Calle mojada: reflejos alargados de las ventanas y las farolas.
       const road = ctx.createLinearGradient(0, street, 0, H);
@@ -591,6 +655,12 @@ const rain: SceneFactory = (ctx, w, h, p) => {
         ctx.fillRect(x - 10, street, 20, H - street);
       }
 
+      const barRefl = ctx.createLinearGradient(0, street, 0, H);
+      barRefl.addColorStop(0, `rgba(255,150,70,${(0.22 * glow).toFixed(3)})`);
+      barRefl.addColorStop(1, 'rgba(255,150,70,0)');
+      ctx.fillStyle = barRefl;
+      ctx.fillRect(bx + bw * 0.06, street, bw * 0.88, (H - street) * 0.9);
+
       // Alguien cruza con paraguas (y su reflejo en el asfalto).
       const cycle = 46_000;
       const k = (t % cycle) / cycle;
@@ -598,7 +668,7 @@ const rain: SceneFactory = (ctx, w, h, p) => {
       const s = Math.max(0.9, H / 620);
       const feet = street + 6 * s;
       const step = Math.sin(t * 0.009);
-      const umbrella = p.colors[0];
+      const umbrella = '#ffd21f'; // siempre amarillo
       for (const mirror of [1, -1]) {
         ctx.save();
         ctx.globalCompositeOperation = 'source-over';
@@ -823,6 +893,8 @@ export interface Runner {
 }
 
 export interface RunnerOpts {
+  /** Texto del letrero de la escena Lluvia. */
+  sign?: string;
   scene: SceneName;
   palette: BgPalette;
   speed: number;
@@ -852,7 +924,7 @@ export function runScene(canvas: HTMLCanvasElement, initial: RunnerOpts): Runner
   };
   const build = () => {
     const [w, h] = size();
-    scene = FACTORIES[opts.scene](ctx, w, h, PALETTES[opts.palette]);
+    scene = FACTORIES[opts.scene](ctx, w, h, PALETTES[opts.palette], { sign: opts.sign ?? '' });
     // Varios cuadros de arranque para que las escenas con estela no empiecen vacías.
     for (let i = 0; i < 30; i++) scene.frame((clock += 16));
   };
@@ -892,7 +964,10 @@ export function runScene(canvas: HTMLCanvasElement, initial: RunnerOpts): Runner
       reduce.removeEventListener('change', onVis);
     },
     update(next) {
-      const rebuild = (next.scene && next.scene !== opts.scene) || (next.palette && next.palette !== opts.palette);
+      const rebuild =
+        (next.scene && next.scene !== opts.scene) ||
+        (next.palette && next.palette !== opts.palette) ||
+        (next.sign !== undefined && next.sign !== opts.sign);
       opts = { ...opts, ...next };
       if (rebuild) build();
       cancelAnimationFrame(raf);

@@ -81,6 +81,12 @@ export interface Settings {
   bgDim: number;
   /** Desenfoque del wallpaper propio, 0 a 20 px. */
   bgBlur: number;
+  /** Tamaño de bloque del efecto pixel art para el wallpaper propio (0 = sin efecto). */
+  bgPixel: number;
+  /** El wallpaper se inclina en 3D siguiendo el puntero. */
+  bgTilt: boolean;
+  /** Texto del letrero de neón de la escena Lluvia (vacío = "PUB"). */
+  bgSign: string;
   tabIcon: TabIcon;
   /** Título de la pestaña; vacío = el predeterminado. */
   tabTitle: string;
