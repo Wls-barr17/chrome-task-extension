@@ -157,6 +157,10 @@ function parseSettings(v: unknown, sheets: Sheet[]): Settings {
     bgAnimate: bool(v.bgAnimate, d.bgAnimate),
     bgDim: Math.round(clamp(v.bgDim, 0, 80, d.bgDim)),
     bgBlur: Math.round(clamp(v.bgBlur, 0, 20, d.bgBlur)),
+    bgPixel: Math.round(clamp(v.bgPixel, 0, 16, d.bgPixel)),
+    bgTilt: v.bgTilt === true,
+    // eslint-disable-next-line no-control-regex
+    bgSign: isStr(v.bgSign) ? v.bgSign.replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 24) : d.bgSign,
     tabIcon: parseTabIcon(v.tabIcon),
     tabTitle: isStr(v.tabTitle) ? v.tabTitle.slice(0, 60) : '',
     showClock: bool(v.showClock, d.showClock),

@@ -34,7 +34,7 @@ LO QUE PUEDES HACER
 • Deshacer con Ctrl+Z.
 
 A TU ESTILO
-• Fondos animados en 3D (horizonte, hiperespacio, planeta, ondas, cubos, red y aurora) en verde, azul, rojo, amarillo, morado o arcoíris.
+• Fondos animados en 3D (horizonte, hiperespacio, planeta, ondas, cubos, red, aurora, lluvia y sirenas) en verde, azul, rojo, amarillo, morado o arcoíris.
 • Sube tu propia imagen de fondo.
 • Temas Claro, Oscuro y Pastel, o crea el tuyo con 4 colores.
 • 8 fuentes: Inter, Roboto, Poppins, JetBrains Mono, Merriweather, Space Grotesk, Nunito y Orbitron.
@@ -68,7 +68,7 @@ WHAT YOU CAN DO
 • Undo with Ctrl+Z.
 
 YOUR STYLE
-• Animated 3D backgrounds (horizon, hyperspace, planet, waves, cubes, network and aurora) in green, blue, red, yellow, purple or rainbow.
+• Animated 3D backgrounds (horizon, hyperspace, planet, waves, cubes, network, aurora, rain and sirens) in green, blue, red, yellow, purple or rainbow.
 • Upload your own wallpaper.
 • Light, Dark and Pastel themes, or build your own from 4 colors.
 • 8 fonts: Inter, Roboto, Poppins, JetBrains Mono, Merriweather, Space Grotesk, Nunito and Orbitron.

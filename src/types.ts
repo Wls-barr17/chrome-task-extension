@@ -51,7 +51,7 @@ export interface CustomTheme {
   accent: string;
 }
 
-export type SceneName = 'synthwave' | 'warp' | 'globe' | 'waves' | 'cubes' | 'plexus' | 'aurora';
+export type SceneName = 'synthwave' | 'warp' | 'globe' | 'waves' | 'cubes' | 'plexus' | 'aurora' | 'rain' | 'sirens';
 export type BackgroundKind = 'none' | SceneName | 'image';
 export type BgPalette = 'green' | 'blue' | 'red' | 'yellow' | 'purple' | 'rainbow';
 
@@ -81,6 +81,12 @@ export interface Settings {
   bgDim: number;
   /** Desenfoque del wallpaper propio, 0 a 20 px. */
   bgBlur: number;
+  /** Tamaño de bloque del efecto pixel art para el wallpaper propio (0 = sin efecto). */
+  bgPixel: number;
+  /** El wallpaper se inclina en 3D siguiendo el puntero. */
+  bgTilt: boolean;
+  /** Texto del letrero de neón de la escena Lluvia (vacío = "PUB"). */
+  bgSign: string;
   tabIcon: TabIcon;
   /** Título de la pestaña; vacío = el predeterminado. */
   tabTitle: string;
@@ -96,7 +102,7 @@ export interface AppData {
 
 export const THEMES: ThemeSetting[] = ['light', 'dark', 'pastel', 'system', 'custom'];
 export const FONTS: FontName[] = ['inter', 'roboto', 'poppins', 'jetbrains', 'merriweather', 'spacegrotesk', 'nunito', 'orbitron'];
-export const SCENES: SceneName[] = ['synthwave', 'warp', 'globe', 'waves', 'cubes', 'plexus', 'aurora'];
+export const SCENES: SceneName[] = ['synthwave', 'warp', 'globe', 'waves', 'cubes', 'plexus', 'aurora', 'rain', 'sirens'];
 export const BACKGROUNDS: BackgroundKind[] = ['none', ...SCENES, 'image'];
 export const BG_PALETTES: BgPalette[] = ['green', 'blue', 'red', 'yellow', 'purple', 'rainbow'];
 export const DENSITIES: Density[] = ['compact', 'comfy', 'spacious'];

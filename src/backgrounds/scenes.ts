@@ -11,7 +11,7 @@ export interface Scene {
 }
 
 type Ctx = CanvasRenderingContext2D;
-type SceneFactory = (ctx: Ctx, w: number, h: number, p: Palette) => Scene;
+type SceneFactory = (ctx: Ctx, w: number, h: number, p: Palette, o: { sign: string }) => Scene;
 
 /** Generador pseudoaleatorio con semilla: cada escena se ve igual al abrir. */
 function rng(seed = 7) {
@@ -468,7 +468,424 @@ const aurora: SceneFactory = (ctx, w, h, p) => {
   };
 };
 
-const FACTORIES: Record<SceneName, SceneFactory> = { synthwave, warp, globe, waves, cubes, plexus, aurora };
+/** Silueta de ciudad con ventanas: edificios en fracciones del ancho/alto para sobrevivir al resize. */
+interface Building {
+  x: number;
+  w: number;
+  h: number;
+  seed: number;
+}
+function skyline(seed: number, count: number, minH: number, maxH: number): Building[] {
+  const r = rng(seed);
+  const out: Building[] = [];
+  let x = -0.02;
+  while (x < 1.02 && out.length < count) {
+    const w = 0.035 + r() * 0.07;
+    out.push({ x, w, h: minH + r() * (maxH - minH), seed: Math.floor(r() * 1e6) });
+    x += w + r() * 0.006;
+  }
+  return out;
+}
+/** Hash estable 0..1 para decidir qué ventanas están encendidas. */
+function hash(a: number, b: number, c: number) {
+  const n = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453;
+  return n - Math.floor(n);
+}
+function drawSkyline(
+  ctx: Ctx,
+  W: number,
+  base: number,
+  H: number,
+  list: Building[],
+  body: string,
+  win: (lit: number) => string | null,
+  t: number,
+  win2 = 1,
+) {
+  for (const b of list) {
+    const bx = b.x * W;
+    const bw = b.w * W;
+    const bh = b.h * H;
+    ctx.fillStyle = body;
+    ctx.fillRect(bx, base - bh, bw, bh);
+    const cw = Math.max(5, 7 * win2);
+    const cols = Math.floor((bw - 6) / (cw + 4));
+    const rows = Math.floor((bh - 10) / (cw + 6));
+    for (let r = 0; r < rows; r++)
+      for (let c = 0; c < cols; c++) {
+        const hv = hash(b.seed, r, c);
+        // Algunas ventanas se encienden y apagan muy despacio.
+        const lit = hv < 0.32 ? 1 : hv < 0.36 ? (Math.sin(t * 0.0004 + hv * 50) > 0.2 ? 1 : 0) : 0;
+        const color = lit ? win(hv) : null;
+        if (!color) continue;
+        ctx.fillStyle = color;
+        ctx.fillRect(bx + 4 + c * (cw + 4), base - bh + 8 + r * (cw + 6), cw, cw * 1.2);
+      }
+  }
+}
+
+/** Calle de Nueva York de noche, con lluvia y alguien que cruza con paraguas del color de la paleta. */
+const rain: SceneFactory = (ctx, w, h, p, o) => {
+  let W = w;
+  let H = h;
+  const far = skyline(11, 40, 0.22, 0.46);
+  const near = skyline(29, 30, 0.12, 0.36);
+  const r = rng(5);
+  const drops = Array.from({ length: 420 }, () => ({ x: r() * 1.3 - 0.15, y: r(), v: 0.55 + r() * 0.6, l: 10 + r() * 18, z: r() }));
+  const splashes = Array.from({ length: 40 }, () => ({ x: r(), y: r(), ph: r() }));
+  const lamps = [0.12, 0.5, 0.86];
+  const warm = ['#ffd27a', '#ffb85c', '#ffe9b0'];
+  return {
+    resize(nw, nh) {
+      W = nw;
+      H = nh;
+    },
+    frame(t) {
+      const street = H * 0.74;
+      const sky = ctx.createLinearGradient(0, 0, 0, street);
+      sky.addColorStop(0, '#05060c');
+      sky.addColorStop(1, '#141a2b');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, street);
+      // Bruma de la ciudad.
+      const haze = ctx.createRadialGradient(W * 0.5, street, 0, W * 0.5, street, W * 0.7);
+      haze.addColorStop(0, alpha(p.colors[0], 0.12));
+      haze.addColorStop(1, alpha(p.colors[0], 0));
+      ctx.fillStyle = haze;
+      ctx.fillRect(0, 0, W, street);
+      drawSkyline(ctx, W, street, H, far, '#0b0f1c', (hv) => (hv < 0.2 ? 'rgba(255,214,140,0.28)' : null), t, 0.7);
+      drawSkyline(ctx, W, street, H, near, '#070910', (hv) => (hv < 0.22 ? alpha(warm[Math.floor(hv * 30) % 3], 0.45 + hv * 2) : null), t);
+
+      // El bar: fachada baja con ventanales cálidos y letrero de neón sobre la puerta.
+      const bx = W * 0.58;
+      const bw = Math.min(W * 0.3, 520);
+      const bh = H * 0.2;
+      const btop = street - bh;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#1a0f0c';
+      ctx.fillRect(bx, btop, bw, bh);
+      ctx.fillStyle = '#2a1712';
+      ctx.fillRect(bx - 6, btop - 10, bw + 12, 12);
+      const door = { x: bx + bw * 0.42, w: bw * 0.16 };
+      const glow = 0.85 + 0.15 * Math.sin(t * 0.003) * Math.sin(t * 0.0071);
+      for (const [x0, x1] of [
+        [bx + bw * 0.06, door.x - bw * 0.04],
+        [door.x + door.w + bw * 0.04, bx + bw * 0.94],
+      ]) {
+        const wy = btop + bh * 0.3;
+        const wh = bh * 0.55;
+        const g = ctx.createLinearGradient(0, wy, 0, wy + wh);
+        g.addColorStop(0, `rgba(255,176,84,${(0.85 * glow).toFixed(3)})`);
+        g.addColorStop(1, `rgba(196,98,40,${(0.75 * glow).toFixed(3)})`);
+        ctx.fillStyle = g;
+        ctx.fillRect(x0, wy, x1 - x0, wh);
+        // Marcos de la ventana y siluetas dentro.
+        ctx.fillStyle = '#1a0f0c';
+        for (let k = 1; k < 3; k++) ctx.fillRect(x0 + ((x1 - x0) * k) / 3 - 1.5, wy, 3, wh);
+        ctx.fillRect(x0, wy + wh * 0.45, x1 - x0, 3);
+        ctx.fillStyle = 'rgba(40,18,10,0.75)';
+        for (let k = 0; k < 2; k++) {
+          const sx = x0 + (x1 - x0) * (0.25 + k * 0.45) + Math.sin(t * 0.0006 + k * 2) * 3;
+          ctx.beginPath();
+          ctx.arc(sx, wy + wh * 0.55, wh * 0.11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(sx - wh * 0.13, wy + wh * 0.66, wh * 0.26, wh * 0.34);
+        }
+      }
+      ctx.fillStyle = '#0d0706';
+      ctx.fillRect(door.x, btop + bh * 0.22, door.w, bh * 0.78);
+      ctx.fillStyle = `rgba(255,170,80,${(0.5 * glow).toFixed(3)})`;
+      ctx.fillRect(door.x + door.w * 0.18, btop + bh * 0.3, door.w * 0.64, bh * 0.22);
+      // Letrero de neón con el texto que elija la persona.
+      const label = (o.sign || 'PUB').trim();
+      const signW = bw * 0.86;
+      const signY = btop - bh * 0.36;
+      let fs = bh * 0.3;
+      ctx.font = `700 ${fs}px Merriweather, Georgia, serif`;
+      const tw = ctx.measureText(label).width;
+      if (tw > signW) {
+        fs *= signW / tw;
+        ctx.font = `700 ${fs}px Merriweather, Georgia, serif`;
+      }
+      // Parpadeo ocasional, como un neón viejo.
+      const flick = Math.sin(t * 0.0013) > 0.985 ? 0.35 : 1;
+      ctx.fillStyle = '#120a08';
+      ctx.fillRect(bx + bw / 2 - signW / 2 - 10, signY - fs * 0.85, signW + 20, fs * 1.25);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.shadowColor = '#ff6a2b';
+      ctx.shadowBlur = 22 * flick;
+      ctx.fillStyle = flick < 1 ? '#7a3a1c' : '#ffd9a8';
+      ctx.fillText(label, bx + bw / 2, signY);
+      ctx.shadowBlur = 0;
+      ctx.textAlign = 'start';
+
+      // Calle mojada: reflejos alargados de las ventanas y las farolas.
+      const road = ctx.createLinearGradient(0, street, 0, H);
+      road.addColorStop(0, '#0d1018');
+      road.addColorStop(1, '#05060a');
+      ctx.fillStyle = road;
+      ctx.fillRect(0, street, W, H - street);
+      ctx.globalCompositeOperation = 'lighter';
+      for (const b of near) {
+        const g = ctx.createLinearGradient(0, street, 0, H);
+        g.addColorStop(0, 'rgba(255,200,120,0.05)');
+        g.addColorStop(1, 'rgba(255,200,120,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(b.x * W + b.w * W * 0.4, street, b.w * W * 0.2, (H - street) * (0.5 + b.h));
+      }
+      for (const lx of lamps) {
+        const x = lx * W;
+        const top = street - H * 0.24;
+        ctx.fillStyle = 'rgba(30,34,44,1)';
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillRect(x - 2, top, 4, street - top);
+        ctx.globalCompositeOperation = 'lighter';
+        const cone = ctx.createRadialGradient(x, top, 0, x, top, H * 0.35);
+        cone.addColorStop(0, 'rgba(255,220,150,0.55)');
+        cone.addColorStop(0.15, 'rgba(255,210,140,0.16)');
+        cone.addColorStop(1, 'rgba(255,210,140,0)');
+        ctx.fillStyle = cone;
+        ctx.fillRect(x - H * 0.35, top - H * 0.35, H * 0.7, H * 0.7);
+        const refl = ctx.createLinearGradient(0, street, 0, H);
+        refl.addColorStop(0, 'rgba(255,214,150,0.35)');
+        refl.addColorStop(1, 'rgba(255,214,150,0)');
+        ctx.fillStyle = refl;
+        ctx.fillRect(x - 10, street, 20, H - street);
+      }
+
+      const barRefl = ctx.createLinearGradient(0, street, 0, H);
+      barRefl.addColorStop(0, `rgba(255,150,70,${(0.22 * glow).toFixed(3)})`);
+      barRefl.addColorStop(1, 'rgba(255,150,70,0)');
+      ctx.fillStyle = barRefl;
+      ctx.fillRect(bx + bw * 0.06, street, bw * 0.88, (H - street) * 0.9);
+
+      // Alguien cruza con paraguas (y su reflejo en el asfalto).
+      const cycle = 46_000;
+      const k = (t % cycle) / cycle;
+      const px = (-0.08 + k * 1.16) * W;
+      const s = Math.max(0.9, H / 620);
+      const feet = street + 6 * s;
+      const step = Math.sin(t * 0.009);
+      const umbrella = '#ffd21f'; // siempre amarillo
+      for (const mirror of [1, -1]) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.translate(px, feet);
+        ctx.scale(s, mirror * s);
+        ctx.globalAlpha = mirror === 1 ? 1 : 0.22;
+        ctx.strokeStyle = '#0a0b10';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, -38);
+        ctx.lineTo(-6 * step, 0);
+        ctx.moveTo(0, -38);
+        ctx.lineTo(6 * step, 0);
+        ctx.stroke();
+        ctx.fillStyle = '#0a0b10';
+        ctx.beginPath();
+        ctx.roundRect(-9, -78, 18, 44, 7);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, -86, 7.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#2a2d36';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(4, -70);
+        ctx.lineTo(4, -112);
+        ctx.stroke();
+        // Copa del paraguas con bordes festoneados.
+        ctx.fillStyle = umbrella;
+        ctx.shadowColor = umbrella;
+        ctx.shadowBlur = mirror === 1 ? 18 : 0;
+        ctx.beginPath();
+        ctx.moveTo(-34, -104);
+        ctx.quadraticCurveTo(4, -150, 42, -104);
+        for (let i = 0; i < 4; i++) {
+          const x0 = 42 - i * 19;
+          ctx.quadraticCurveTo(x0 - 9.5, -112, x0 - 19, -104);
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Lluvia: gotas inclinadas, más largas y brillantes cerca.
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+      for (const d of drops) {
+        const y = ((d.y + (t * 0.0009 * d.v) / (H / 900)) % 1.1) * H * 1.05 - H * 0.05;
+        const x = (d.x + y / H / 7) * W;
+        const len = d.l * (0.5 + d.z);
+        ctx.strokeStyle = `rgba(190,210,255,${(0.12 + d.z * 0.28).toFixed(3)})`;
+        ctx.lineWidth = 0.6 + d.z;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - len / 7, y - len);
+        ctx.stroke();
+      }
+      // Salpicaduras en el asfalto.
+      for (const sp of splashes) {
+        const ph = (t * 0.0012 + sp.ph) % 1;
+        const x = sp.x * W;
+        const y = street + 6 + sp.y * (H - street - 10);
+        ctx.strokeStyle = `rgba(200,215,255,${(0.35 * (1 - ph)).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(x, y, 2 + ph * 14, 0.6 + ph * 3.5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    },
+  };
+};
+
+/** Ciudad de noche bañada por las luces rojas y azules de una patrulla. */
+const sirens: SceneFactory = (ctx, w, h, p) => {
+  let W = w;
+  let H = h;
+  const RED = '#ff1f3d';
+  const BLUE = '#2a63ff';
+  const far = skyline(41, 40, 0.3, 0.6);
+  const near = skyline(73, 30, 0.35, 0.72);
+  const r = rng(9);
+  const motes = Array.from({ length: 70 }, () => ({ x: r(), y: r(), v: 0.2 + r() * 0.6, s: 1 + r() * 3, c: r() < 0.5 }));
+  /** Destellos dobles, como una barra de luces real: rojo y luego azul. */
+  const flash = (t: number, offset: number) => {
+    const ph = (((t / 900 + offset) % 1) + 1) % 1;
+    const pulse = (a: number) => Math.max(0, 1 - Math.abs(ph - a) / 0.06);
+    return Math.min(1, pulse(0.05) + pulse(0.2));
+  };
+  return {
+    resize(nw, nh) {
+      W = nw;
+      H = nh;
+    },
+    frame(t) {
+      const street = H * 0.8;
+      const red = flash(t, 0);
+      const blue = flash(t, 0.5);
+      ctx.globalCompositeOperation = 'source-over';
+      const sky = ctx.createLinearGradient(0, 0, 0, street);
+      sky.addColorStop(0, '#04050a');
+      sky.addColorStop(1, '#0d1020');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+      drawSkyline(ctx, W, street, H, far, '#0a0c16', (hv) => (hv < 0.18 ? alpha(p.colors[2], 0.25) : null), t, 0.7);
+      drawSkyline(ctx, W, street, H, near, '#06070d', (hv) => alpha(hv < 0.15 ? p.colors[2] : '#ffe2a8', 0.35 + hv), t);
+      ctx.fillStyle = '#050609';
+      ctx.fillRect(0, street, W, H - street);
+
+      // Las luces lavan la ciudad: rojo a la izquierda, azul a la derecha.
+      ctx.globalCompositeOperation = 'lighter';
+      const cx = W * 0.5;
+      const cy = street - H * 0.02;
+      for (const [col, k, side] of [
+        [RED, red, -1],
+        [BLUE, blue, 1],
+      ] as const) {
+        if (k <= 0.01) continue;
+        const gx = cx + side * W * 0.12;
+        const g = ctx.createRadialGradient(gx, cy, 0, gx, cy, W * 0.75);
+        g.addColorStop(0, alpha(col, 0.55 * k));
+        g.addColorStop(0.25, alpha(col, 0.22 * k));
+        g.addColorStop(1, alpha(col, 0));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+      // Haces giratorios desde la barra de luces.
+      const ang = t * 0.0032;
+      for (const [col, a0] of [
+        [RED, 0],
+        [BLUE, Math.PI],
+      ] as const) {
+        const a = ang + a0;
+        const dir = Math.cos(a);
+        const len = W * 0.9;
+        const spread = 0.12;
+        const k = 0.18 + 0.25 * Math.max(0, Math.sin(a));
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, len);
+        g.addColorStop(0, alpha(col, k));
+        g.addColorStop(1, alpha(col, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        const tilt = -0.25;
+        ctx.lineTo(cx + Math.cos(tilt - spread) * len * dir, cy + Math.sin(tilt - spread) * len);
+        ctx.lineTo(cx + Math.cos(tilt + spread) * len * dir, cy + Math.sin(tilt + spread) * len);
+        ctx.closePath();
+        ctx.fill();
+      }
+      // Reflejo en el asfalto mojado.
+      for (const [col, k, side] of [
+        [RED, red, -1],
+        [BLUE, blue, 1],
+      ] as const) {
+        if (k <= 0.01) continue;
+        const rx = cx + side * W * 0.1;
+        const g = ctx.createRadialGradient(rx, street, 0, rx, street, W * 0.3);
+        g.addColorStop(0, alpha(col, 0.45 * k));
+        g.addColorStop(1, alpha(col, 0));
+        ctx.fillStyle = g;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, street, W, H - street);
+        ctx.clip();
+        ctx.fillRect(rx - W * 0.3, street, W * 0.6, H - street);
+        ctx.restore();
+      }
+
+      // La patrulla, de perfil, con la barra de luces encendida.
+      ctx.globalCompositeOperation = 'source-over';
+      const s = Math.max(0.8, H / 800);
+      ctx.save();
+      ctx.translate(cx, street + 4 * s);
+      ctx.scale(s, s);
+      ctx.fillStyle = '#020306';
+      ctx.beginPath();
+      ctx.moveTo(-120, -8);
+      ctx.lineTo(-112, -36);
+      ctx.lineTo(-62, -40);
+      ctx.lineTo(-38, -66);
+      ctx.lineTo(40, -66);
+      ctx.lineTo(70, -40);
+      ctx.lineTo(116, -34);
+      ctx.lineTo(122, -8);
+      ctx.closePath();
+      ctx.fill();
+      for (const wx of [-74, 78]) {
+        ctx.beginPath();
+        ctx.arc(wx, -8, 17, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = alpha(RED, 0.25 + 0.75 * red);
+      ctx.shadowColor = RED;
+      ctx.shadowBlur = 30 * red;
+      ctx.fillRect(-26, -74, 24, 8);
+      ctx.fillStyle = alpha(BLUE, 0.25 + 0.75 * blue);
+      ctx.shadowColor = BLUE;
+      ctx.shadowBlur = 30 * blue;
+      ctx.fillRect(2, -74, 24, 8);
+      ctx.restore();
+
+      // Polvo y lluvia fina que brillan con las luces.
+      ctx.globalCompositeOperation = 'lighter';
+      for (const m of motes) {
+        const y = (((m.y - t * 0.00004 * m.v) % 1) + 1) % 1;
+        const k = m.c ? red : blue;
+        ctx.fillStyle = alpha(m.c ? RED : BLUE, 0.15 + 0.6 * k);
+        ctx.beginPath();
+        ctx.arc(m.x * W, y * street, m.s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    },
+  };
+};
+
+const FACTORIES: Record<SceneName, SceneFactory> = { synthwave, warp, globe, waves, cubes, plexus, aurora, rain, sirens };
 
 export interface Runner {
   stop(): void;
@@ -476,6 +893,8 @@ export interface Runner {
 }
 
 export interface RunnerOpts {
+  /** Texto del letrero de la escena Lluvia. */
+  sign?: string;
   scene: SceneName;
   palette: BgPalette;
   speed: number;
@@ -505,7 +924,7 @@ export function runScene(canvas: HTMLCanvasElement, initial: RunnerOpts): Runner
   };
   const build = () => {
     const [w, h] = size();
-    scene = FACTORIES[opts.scene](ctx, w, h, PALETTES[opts.palette]);
+    scene = FACTORIES[opts.scene](ctx, w, h, PALETTES[opts.palette], { sign: opts.sign ?? '' });
     // Varios cuadros de arranque para que las escenas con estela no empiecen vacías.
     for (let i = 0; i < 30; i++) scene.frame((clock += 16));
   };
@@ -545,7 +964,10 @@ export function runScene(canvas: HTMLCanvasElement, initial: RunnerOpts): Runner
       reduce.removeEventListener('change', onVis);
     },
     update(next) {
-      const rebuild = (next.scene && next.scene !== opts.scene) || (next.palette && next.palette !== opts.palette);
+      const rebuild =
+        (next.scene && next.scene !== opts.scene) ||
+        (next.palette && next.palette !== opts.palette) ||
+        (next.sign !== undefined && next.sign !== opts.sign);
       opts = { ...opts, ...next };
       if (rebuild) build();
       cancelAnimationFrame(raf);

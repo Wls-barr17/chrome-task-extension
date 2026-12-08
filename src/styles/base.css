@@ -1696,3 +1696,34 @@ input[type='range'] {
   opacity: 0;
   pointer-events: none;
 }
+
+/* wallpaper: pixel art e inclinación 3D */
+.bg-tilt {
+  position: absolute;
+  inset: 0;
+}
+.bg-tilt.on {
+  perspective: 1400px;
+}
+.bg-tilt.on > .bg-image {
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  transform: translate3d(var(--px, 0), var(--py, 0), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: bg-drift 22s ease-in-out infinite alternate;
+}
+@keyframes bg-drift {
+  to {
+    scale: 1.04;
+  }
+}
+.bg-pixel {
+  image-rendering: pixelated;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-tilt.on > .bg-image {
+    transform: none;
+    animation: none;
+  }
+}

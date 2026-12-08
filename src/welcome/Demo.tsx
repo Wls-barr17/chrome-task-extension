@@ -115,8 +115,18 @@ function centerOf(el: HTMLElement, root: HTMLElement) {
   return { x, y };
 }
 
-export function Demo() {
-  const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+interface DemoProps {
+  /** Avisa del capítulo en curso (para los subtítulos del video pitch). */
+  onStep?: (i: number) => void;
+  /** Reproduce un solo ciclo y llama a onDone (para grabar el video). */
+  once?: boolean;
+  onDone?: () => void;
+  /** Oculta los botones de capítulos y pausa. */
+  bare?: boolean;
+}
+
+export function Demo({ onStep, once, onDone, bare }: DemoProps = {}) {
+  const reduce = !once && typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [s, setS] = useState<DS>(reduce ? FINAL : START);
   const [step, setStep] = useState(reduce ? CHAPTERS - 1 : 0);
   const [cursor, setCursor] = useState({ x: W * 0.62, y: H * 0.78 });
@@ -291,10 +301,15 @@ export function Demo() {
         let i = from;
         for (;;) {
           setStep(i);
+          onStep?.(i);
           setS(BASES[i]);
           await wait(i === 0 ? 900 : 350);
           await steps[i]();
           i = (i + 1) % CHAPTERS;
+          if (once && i === 0) {
+            onDone?.();
+            return;
+          }
         }
       } catch (e) {
         if (!(e instanceof Cancel)) throw e;
@@ -490,7 +505,7 @@ export function Demo() {
         </div>
       </div>
 
-      <div class="demo-nav">
+      <div class="demo-nav" hidden={bare}>
         <div class="chapters" role="group" aria-label={t('lpDemoLabel')}>
           {Array.from({ length: CHAPTERS }, (_, i) => (
             <button

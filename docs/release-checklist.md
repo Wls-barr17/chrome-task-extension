@@ -14,7 +14,7 @@ Hacerla en un perfil limpio de Chrome (`chrome://extensions` → Modo desarrolla
 8. **Exportar:** descargar el JSON; restaurarlo; probar un JSON dañado (debe avisar sin tocar nada).
 9. **Actualizar desde la versión anterior:** instalar el zip anterior, crear datos, cargar el nuevo encima y comprobar que nada se pierde.
 10. **Dos pestañas:** cambiar algo en una y ver que la otra se actualiza.
-11. **Fondos:** probar las 7 escenas en varias paletas; subir una imagen propia y quitarla; ver que la animación se pausa al cambiar de pestaña.
+11. **Fondos:** probar las 9 escenas en varias paletas; subir una imagen propia y quitarla; ver que la animación se pausa al cambiar de pestaña.
 12. **Tema propio y pestaña:** crear un tema, copiar el código y pegarlo en otro perfil; cambiar el ícono y el título de la pestaña.
 
 ## Lista antes de publicar
